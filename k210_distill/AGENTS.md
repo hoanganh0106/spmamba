@@ -93,7 +93,7 @@ Trước khi kết luận về hiện trạng hoặc viết code mới, mọi ag
    - Firmware C99 K210: `k210_distill/k210_firmware/c/{sep_core.h,sep_core.c,main.c,build_firmware.py}`.
    - Benchmark 3 tầng KUL Ear-EEG: `k210_distill/kul_aad_benchmark/` và `k210_distill/tests/`.
 
-**Cảnh báo tài liệu cũ lỗi thời (không lấy số liệu từ đây)**: `HANDOFF.md` bản 29/10, `k210_distill/README.md` bản 19/10 và `Survey_Report_SPMamba_EarEEG.md` mô tả kiến trúc cũ (`K210SepUNet` có BiGRU trên RISC-V / Whisper trên PC với các số `+8,34 dB`, trễ `26 ms`, `RTF 0,65`) không khớp đo đạc thực tế.
+**Cảnh báo tài liệu cũ lỗi thời (không lấy số liệu từ đây)**: `HANDOFF.md` bản 29/10 và `Survey_Report_SPMamba_EarEEG.md` mô tả kiến trúc cũ (`K210SepUNet` có BiGRU trên RISC-V / Whisper trên PC với các số `+8,34 dB`, trễ `26 ms`, `RTF 0,65`) không khớp đo đạc thực tế.
 
 ---
 
