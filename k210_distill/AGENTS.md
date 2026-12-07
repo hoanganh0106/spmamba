@@ -62,10 +62,15 @@ Các quy tắc dưới đây xuất phát từ lỗi thực tế từng xảy ra
 - **Không tự ý nộp (`sbatch`/`srun`) hay hủy (`scancel`) job SLURM**, không chạy script "clean" hay "dọn dẹp", nếu chưa được người phụ trách đồng ý rõ cho đúng hành động đó. Trước khi thao tác trên server, kiểm tra `squeue` để không đụng job đang chạy của đồng nghiệp.
 - Không sửa đè các file báo cáo lịch sử hoặc `HANDOFF_YYYY_MM_DD.md` cũ khi không được yêu cầu; tạo bản mới theo ngày hoặc ghi tiếp vào `k210_distill/WORKLOG.md`.
 
-### Môi trường
+### Môi trường & Truy cập Server DGX A100 (`172.16.3.8`)
 
 - Repo có ba package cùng tên `look2hear` (`k210_distill/`, `spmamba/`, `hls/`). Mọi việc liên quan K210 và EEG-AAD chạy từ thư mục `k210_distill/` (đặt `PYTHONPATH` trỏ vào `k210_distill`; in `look2hear.models.__file__` nếu nghi import nhầm).
-- Board K210 cắm ở cổng serial (mặc định `COM4` trên máy chính). Server DGX A100 (`172.16.3.8`) kết nối qua mạng nội bộ HUST / Tailscale, không lưu khóa SSH hay mật khẩu vào repo.
+- Board K210 cắm ở cổng serial (mặc định `COM4` trên máy chính).
+- **Quy trình kết nối Server DGX A100 (`172.16.3.8`, port `22`)** *(chi tiết đầy đủ xem tại mục III.3 trong `k210_distill/HANDOFF_2026_12_07.md`)*:
+  1. **Tailscale VPN:** Nhận riêng `Tailscale Auth Key` từ trưởng nhóm, chạy `tailscale up --authkey=<KEY>` và kiểm tra `tailscale status` (`Running`). Trên Windows + WSL2, ưu tiên dùng OpenSSH gốc trên Windows hoặc `python deploy_optA_to_a100.py` trên Windows vì WSL2 có thể mất route Tailscale sau khi sleep.
+  2. **SSH & Biến xác thực:** Nhận riêng `<SSH_USER>` và `<SSH_PASSWORD>` từ trưởng nhóm để `ssh <SSH_USER>@172.16.3.8`. Nếu thêm SSH public key cá nhân vào `~/.ssh/authorized_keys` trên server, **bắt buộc nối thêm bằng `>>`** (tuyệt đối không dùng `>` ghi đè mất key của đồng nghiệp). Khi chạy `deploy_optA_to_a100.py`, truyền qua biến môi trường phiên terminal (`DGX_SSH_PASSWORD` hoặc `DGX_SSH_KEY`). **Cấm tuyệt đối** ghi key Tailscale, user/pass hay private key vào bất kỳ file nào trong Git.
+  3. **Môi trường SLURM & Conda trên Headnode (`bcm-headnode02`):** Luôn nạp `export PATH="/cm/shared/apps/slurm/21.08.8/bin:$PATH"`, `export SLURM_CONF=/cm/shared/apps/slurm/var/etc/slurm-hust/slurm.conf`, và `source /home/user05/miniconda3/etc/profile.d/conda.sh && conda activate spmamba`. Mọi script `.slurm`/`.sh` gửi lên Linux phải dùng ký tự xuống dòng `LF` (`\n`).
+  4. **Đường dẫn chuẩn trên A100:** dữ liệu `/home/user05/my_project/data/data_30h.h5` (stage NVMe `/tmp/user05_data_30h.h5`), teacher `/home/user05/my_project/output/epoch=91-best.ckpt`, thư mục chạy `/home/user05/my_project/runs/<ten_dot_chay>/`. Kiểm tra nhanh từ local bằng `python deploy_optA_to_a100.py --check_only`.
 
 ---
 
