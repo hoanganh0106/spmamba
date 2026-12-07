@@ -1,0 +1,90 @@
+# Stateless CSS-32: Đầu vào đối xứng [Mix, Mix, Mix] trên [3, 128, 32] + giám sát đủ [0:32] + khóa kênh ngoài VAD-Lock.
+# Khác bản AR-RGB CSS-32 (Job 17426):
+#   1. Tắt autoregressive_rgb (autoregressive_rgb: false, in_channels: 3) -> [0:16] và [16:32] nhận cùng phổ Mix,
+#      không còn bị prev_mask kéo [0:16] sang một hoán vị khác với [16:32].
+#   2. Warm-start từ epoch=41-best.ckpt với warmstart_mix_rgb: true (chia đều W_R/3 ra cả 3 kênh R,G,B)
+#      để bảo toàn đúng bộ lọc tách âm +3.95/+5.13 dB ngay từ bước 0.
+#   3. window32_loss_weight: 0.7 làm chủ đạo, centroid_tiebreak_weight: 0.0 để không xung đột khóa liên tục.
+#   4. ModelCheckpoint / EarlyStopping theo dõi trực tiếp val_vad_lock_loss/dataloader_idx_0.
+audionet:
+  audionet_name: K210U2StreamNet
+  audionet_config:
+    input_dim: 129
+    n_srcs: 3
+    n_fft: 256
+    stride: 128
+    sample_rate: 8000
+    channels: [16, 32, 48]
+    mid_channels: [12, 16, 24]
+    bottleneck_ch: 64
+    in_channels: 3
+    autoregressive_rgb: false
+    profile_feedback: false
+    qat_enabled: false
+    frontend:
+      pcm_gain: 1.0
+      feature_mean: 0.0
+      feature_std: 1.0
+sequence:
+  enabled: true
+  use_scale_normalized_l1: true
+  supervise_full_window32: true
+  window32_loss_weight: 0.7
+  overlap_cons_weight: 0.5
+  mixture_consistency_weight: 0.0
+  centroid_tiebreak_weight: 0.0
+  teacher_min_sisdr_db: 0.0
+  gain_augment_db: 10.0
+distill:
+  enabled: true
+  teacher_ckpt: /home/user05/my_project/output/epoch=91-best.ckpt
+  init_ckpt: /home/user05/my_project/runs/k210-ar-rgb-20261118-01/checkpoints/epoch=41-best.ckpt
+  warmstart_mix_rgb: true
+  student_sample_rate: 8000
+  alpha_hard: 1.0
+  beta_tea_wav: 0.15
+  gamma_tea_mag: 0.2
+  delta_tile_t32: 0.0
+  qat_start_epoch: 0
+dynamic_mix:
+  enabled: false
+loss:
+  train:
+    loss_func: PITLossWrapper
+    sdr_type: pairwise_neg_sisdr
+    config: {pit_from: pw_mtx, threshold_byloss: false}
+  val:
+    loss_func: PITLossWrapper
+    sdr_type: pairwise_neg_sisdr
+    config: {pit_from: pw_mtx, threshold_byloss: false}
+training:
+  system: DistillLightningModule
+  gpus: [0]
+  epochs: 200
+  precision: 32-true
+  accumulate_grad_batches: 1
+  early_stop:
+    monitor: val_vad_lock_loss/dataloader_idx_0
+    mode: min
+    patience: 15
+optimizer: {optim_name: adamw, lr: 0.0003, weight_decay: 0.0001}
+scheduler:
+  sche_name: ReduceLROnPlateau
+  sche_config: {patience: 5, factor: 0.5, min_lr: 0.000001}
+datamodule:
+  data_name: H5DataModule
+  data_config:
+    h5_path: /home/user05/my_project/data/data_30h.h5
+    n_src: 3
+    sample_rate: 16000
+    segment: 4.0
+    normalize_audio: false
+    batch_size: 24
+    num_workers: 12
+    pin_memory: true
+    persistent_workers: true
+    val_ratio: 0.1
+    test_ratio: 0.05
+    seed: 42
+exp: {exp_name: K210-U2Stream-Stateless-CSS32-A100}
+logger: {enabled: false}

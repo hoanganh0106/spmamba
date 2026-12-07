@@ -1,0 +1,101 @@
+# Phương án A1 v2 — K210RSANStreamNet kèm lịch PIT Separation Warm-Up 5 epoch + Ramp 5 epoch:
+#   - Khắc phục suy biến cold-start ở job 18093 (khi bật ngay `follow_batch_ratio: 0.6` từ Epoch 0
+#     lúc `new_16` chưa biết tách người nói khiến `fixed_order_sequence_loss` ép trung bình mù -1.80 dB).
+#   - Epochs 0..4 (`follow_warmup_epochs: 5`): `follow_batch_ratio = 0.0`, học tách sạch 3 người nói
+#     bằng `sequence_pit` + `scale_normalized_spectral_l1` + `rsan_overmask_loss` + Teacher SPMamba KD.
+#   - Epochs 5..9 (`follow_ramp_epochs: 5`): tăng tuyến tính `follow_batch_ratio` (0.12 -> 0.24 -> 0.36
+#     -> 0.48 -> 0.60) cho `self_mask_shuffle` khi mặt nạ khối 0 đã phân biệt rõ từng người nói.
+#   - Epochs 10+ (`qat_start_epoch: 10`): bật QAT INT8 fake-quant sau khi hoàn tất ramp FP32.
+audionet:
+  audionet_name: K210RSANStreamNet
+  audionet_config:
+    input_dim: 129
+    n_srcs: 3
+    n_fft: 256
+    stride: 128
+    sample_rate: 8000
+    channels: [16, 32, 48]
+    mid_channels: [12, 16, 24]
+    bottleneck_ch: 64
+    bottleneck_blocks: 6
+    profile_feedback: true
+    bptt_blocks: 4
+    mix_clip_max: 2.6
+    qat_enabled: false
+    frontend:
+      pcm_gain: 1.0
+      feature_mean: 0.0
+      feature_std: 1.0
+sequence:
+  enabled: true
+  use_scale_normalized_l1: true
+  supervise_full_window32: false
+  window32_loss_weight: 0.0
+  overlap_cons_weight: 0.0
+  worst_half_weight: 0.0
+  mixture_consistency_weight: 0.0
+  centroid_tiebreak_weight: 0.2
+  rsan_overmask_weight: 0.5
+  teacher_min_sisdr_db: 0.0
+  gain_augment_db: 12.0
+  oracle_feedback:
+    prob_start: 1.0
+    prob_end: 1.0
+    decay_epochs: 0
+    random_order: true
+    follow_batch_ratio: 0.6
+    follow_warmup_epochs: 5
+    follow_ramp_epochs: 5
+    self_mask_shuffle: true
+distill:
+  enabled: true
+  teacher_ckpt: /home/user05/my_project/output/epoch=91-best.ckpt
+  init_ckpt: null
+  student_sample_rate: 8000
+  alpha_hard: 1.0
+  beta_tea_wav: 0.15
+  gamma_tea_mag: 0.2
+  delta_tile_t32: 0.0
+  qat_start_epoch: 10
+dynamic_mix:
+  enabled: false
+loss:
+  train:
+    loss_func: PITLossWrapper
+    sdr_type: pairwise_neg_sisdr
+    config: {pit_from: pw_mtx, threshold_byloss: false}
+  val:
+    loss_func: PITLossWrapper
+    sdr_type: pairwise_neg_sisdr
+    config: {pit_from: pw_mtx, threshold_byloss: false}
+training:
+  system: DistillLightningModule
+  gpus: [0]
+  epochs: 200
+  precision: 32-true
+  accumulate_grad_batches: 1
+  early_stop:
+    monitor: val_rsan_score/dataloader_idx_0
+    mode: min
+    patience: 18
+optimizer: {optim_name: adamw, lr: 0.0008, weight_decay: 0.0001}
+scheduler:
+  sche_name: ReduceLROnPlateau
+  sche_config: {patience: 5, factor: 0.5, min_lr: 0.000001}
+datamodule:
+  data_name: H5DataModule
+  data_config:
+    h5_path: /home/user05/my_project/data/data_30h.h5
+    n_src: 3
+    sample_rate: 16000
+    segment: 4.0
+    normalize_audio: false
+    batch_size: 16
+    num_workers: 12
+    pin_memory: true
+    persistent_workers: true
+    val_ratio: 0.1
+    test_ratio: 0.05
+    seed: 42
+exp: {exp_name: K210-OptA1-RSAN-Stream-v2-A100}
+logger: {enabled: false}

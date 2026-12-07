@@ -1,0 +1,97 @@
+# Giống distill-k210-u2net-ar-rgb-profile-a100.yml, chỉ thêm sequence.oracle_feedback.random_order: true.
+# Thứ tự người nói đưa vào G/B lúc train được chọn ngẫu nhiên, đầu ra từ khối 1 phải theo thứ tự đó.
+# (Bản profile không có random_order: phép thử hoán đổi G/B cho thấy mạng bỏ qua G/B.)
+# Khác distill-k210-u2net-ar-rgb-a100.yml ở năm chỗ:
+#   audionet_config.profile_feedback, sequence.gain_augment_db, sequence.oracle_feedback,
+#   sequence.mixture_consistency_weight (0.5 -> 0), sequence.centroid_tiebreak_weight (0.2 -> 2.0).
+# Đầu vào KPU vẫn là [3, 128, 32]; số tham số không đổi.
+audionet:
+  audionet_name: K210U2StreamNet
+  audionet_config:
+    input_dim: 129
+    n_srcs: 3
+    n_fft: 256
+    stride: 128
+    sample_rate: 8000
+    channels: [16, 32, 48]
+    mid_channels: [12, 16, 24]
+    bottleneck_ch: 64
+    autoregressive_rgb: true
+    profile_feedback: true
+    qat_enabled: false
+    frontend:
+      pcm_gain: 1.0
+      feature_mean: 0.0
+      feature_std: 1.0
+sequence:
+  enabled: true
+  use_scale_normalized_l1: true
+  # Tắt: dữ liệu là 3 giọng + tiếng ồn, mạng không có đầu ra cho tiếng ồn nên ép
+  # tổng 3 kênh bằng hỗn hợp sẽ đẩy tiếng ồn vào kênh giọng.
+  mixture_consistency_weight: 0.0
+  # Tăng 10 lần so với bản AR-RGB (0.2): lệch thứ tự 300 Hz bị phạt khoảng 0.84
+  # thay vì 0.08. Theo dõi tie_order_rate / val_tie_order_rate trong log.
+  centroid_tiebreak_weight: 2.0
+  teacher_min_sisdr_db: 0.0
+  # Nhân âm lượng ngẫu nhiên trong khoảng +-15 dB cho mỗi mẫu train.
+  gain_augment_db: 15.0
+  # Tỉ lệ khối được phản hồi mặt nạ đúng: 0.6 ở epoch 0, giảm đều về 0.1 ở epoch 20.
+  # Ba giá trị này là điểm khởi đầu, chưa được dò.
+  oracle_feedback:
+    prob_start: 0.6
+    prob_end: 0.1
+    decay_epochs: 20
+    random_order: true
+distill:
+  enabled: true
+  teacher_ckpt: /home/user05/my_project/output/epoch=91-best.ckpt
+  # Khởi động ấm từ bản AR-RGB (cùng kiến trúc lõi, cùng số tham số). Đặt null để train từ đầu.
+  init_ckpt: /home/user05/my_project/runs/k210-ar-rgb-20261118-01/checkpoints/epoch=40-best.ckpt
+  student_sample_rate: 8000
+  alpha_hard: 1.0
+  beta_tea_wav: 0.15
+  gamma_tea_mag: 0.2
+  delta_tile_t32: 0.0
+  qat_start_epoch: 5
+dynamic_mix:
+  enabled: false
+loss:
+  train:
+    loss_func: PITLossWrapper
+    sdr_type: pairwise_neg_sisdr
+    config: {pit_from: pw_mtx, threshold_byloss: false}
+  val:
+    loss_func: PITLossWrapper
+    sdr_type: pairwise_neg_sisdr
+    config: {pit_from: pw_mtx, threshold_byloss: false}
+training:
+  system: DistillLightningModule
+  gpus: [0]
+  epochs: 200
+  precision: 32-true
+  accumulate_grad_batches: 1
+  early_stop:
+    monitor: val_loss/dataloader_idx_0
+    mode: min
+    patience: 15
+optimizer: {optim_name: adamw, lr: 0.001, weight_decay: 0.0001}
+scheduler:
+  sche_name: ReduceLROnPlateau
+  sche_config: {patience: 5, factor: 0.5, min_lr: 0.000001}
+datamodule:
+  data_name: H5DataModule
+  data_config:
+    h5_path: /home/user05/my_project/data/data_30h.h5
+    n_src: 3
+    sample_rate: 16000
+    segment: 4.0
+    normalize_audio: false
+    batch_size: 24
+    num_workers: 12
+    pin_memory: true
+    persistent_workers: true
+    val_ratio: 0.1
+    test_ratio: 0.05
+    seed: 42
+exp: {exp_name: K210-U2Stream-AR-RGB-Follow-A100}
+logger: {enabled: false}

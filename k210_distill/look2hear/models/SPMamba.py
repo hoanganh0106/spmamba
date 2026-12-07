@@ -511,14 +511,22 @@ class SPMamba(BaseModel):
         batch = torch.cat((batch0.real, batch0.imag), dim=1)  # [B, 2*M, T, F]
         n_batch, _, n_frames, n_freqs = batch.shape
 
-        batch = self.conv(batch)  # [B, -1, T, F]
+        if not torch.is_grad_enabled() and batch.is_cuda:
+            with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
+                batch = self.conv(batch)  # [B, -1, T, F]
+                for ii in range(self.n_layers):
+                    batch = self.blocks[ii](batch)  # [B, -1, T, F]
+                batch = self.deconv(batch)  # [B, n_srcs*2, T, F]
+            batch = batch.float()
+        else:
+            batch = self.conv(batch)  # [B, -1, T, F]
 
-        for ii in range(self.n_layers):
-            batch = torch.utils.checkpoint.checkpoint(
-                self.blocks[ii], batch, use_reentrant=False
-            )  # [B, -1, T, F]
+            for ii in range(self.n_layers):
+                batch = torch.utils.checkpoint.checkpoint(
+                    self.blocks[ii], batch, use_reentrant=False
+                )  # [B, -1, T, F]
 
-        batch = self.deconv(batch)  # [B, n_srcs*2, T, F]
+            batch = self.deconv(batch)  # [B, n_srcs*2, T, F]
 
         batch = batch.view([n_batch, self.n_srcs, 2, n_frames, n_freqs])
         batch = new_complex_like(batch0, (batch[:, :, 0], batch[:, :, 1]))

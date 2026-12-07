@@ -1,0 +1,833 @@
+{
+  "ar_rgb_ep41": {
+    "model_id": "ar_rgb_ep41",
+    "ckpt_path": "D:\\Project\\spmamba\\k210_distill\\output_k210\\a100_ar_rgb_ep41\\epoch=41-best.ckpt",
+    "conf_dir": null,
+    "qat_eval": false,
+    "source_tag": "[PyTorch FP32]",
+    "n_params": 180803,
+    "mean_blind_sisnri_db": -0.03653753958942753,
+    "mean_oracle_256ms_sisnri_db": 4.076627230735835,
+    "mean_channel_switch_rate": 0.7055312761210825,
+    "stories": {
+      "part1": {
+        "n_samples_8k": 3152000,
+        "duration_sec": 394.0,
+        "n_env_frames": 24626,
+        "n_blocks_256ms": 1540,
+        "blind_sisnri_db": 0.31418047551922806,
+        "blind_ch_sisnri_db": [
+          -0.26166917628786157,
+          1.6824697443418728,
+          -0.4782591414963271
+        ],
+        "global_perm": [
+          1,
+          0,
+          2
+        ],
+        "global_perm_est_to_ref": [
+          1,
+          0,
+          2
+        ],
+        "oracle_256ms_sisnri_db": 4.383445559280541,
+        "oracle_256ms_ch_sisnri_db": [
+          4.341130435998476,
+          4.406397411082635,
+          4.402808830760511
+        ],
+        "channel_switch_rate": 0.6933073424301495,
+        "perm_loss_gap_db": 4.069265083761313,
+        "elapsed_sec": 24.152810800000225,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\ar_rgb_ep41\\part1.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\ar_rgb_ep41_oracle256ms\\part1.npz"
+      },
+      "part2": {
+        "n_samples_8k": 3162606,
+        "duration_sec": 395.326,
+        "n_env_frames": 24709,
+        "n_blocks_256ms": 1545,
+        "blind_sisnri_db": -0.26807571019809623,
+        "blind_ch_sisnri_db": [
+          0.49191314734455416,
+          -0.4428154384901397,
+          -0.8533248394487032
+        ],
+        "global_perm": [
+          2,
+          0,
+          1
+        ],
+        "global_perm_est_to_ref": [
+          1,
+          2,
+          0
+        ],
+        "oracle_256ms_sisnri_db": 4.5149877134556915,
+        "oracle_256ms_ch_sisnri_db": [
+          4.251781181647389,
+          4.724235748194231,
+          4.568946210525455
+        ],
+        "channel_switch_rate": 0.685880829015544,
+        "perm_loss_gap_db": 4.783063423653788,
+        "elapsed_sec": 24.443142300000545,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\ar_rgb_ep41\\part2.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\ar_rgb_ep41_oracle256ms\\part2.npz"
+      },
+      "part3": {
+        "n_samples_8k": 3152358,
+        "duration_sec": 394.045,
+        "n_env_frames": 24629,
+        "n_blocks_256ms": 1540,
+        "blind_sisnri_db": -0.022748384547841043,
+        "blind_ch_sisnri_db": [
+          -0.8275410112092376,
+          1.4312751901075706,
+          -0.6719793325418562
+        ],
+        "global_perm": [
+          2,
+          1,
+          0
+        ],
+        "global_perm_est_to_ref": [
+          2,
+          1,
+          0
+        ],
+        "oracle_256ms_sisnri_db": 3.750806976438484,
+        "oracle_256ms_ch_sisnri_db": [
+          3.548585048173976,
+          4.009017064801122,
+          3.6948188163403533
+        ],
+        "channel_switch_rate": 0.6900584795321637,
+        "perm_loss_gap_db": 3.7735553609863253,
+        "elapsed_sec": 26.124137199999495,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\ar_rgb_ep41\\part3.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\ar_rgb_ep41_oracle256ms\\part3.npz"
+      },
+      "part4": {
+        "n_samples_8k": 3775408,
+        "duration_sec": 471.926,
+        "n_env_frames": 29497,
+        "n_blocks_256ms": 1844,
+        "blind_sisnri_db": 0.170695498848798,
+        "blind_ch_sisnri_db": [
+          -0.6831655744479037,
+          1.524411189026223,
+          -0.3291591180319253
+        ],
+        "global_perm": [
+          0,
+          1,
+          2
+        ],
+        "global_perm_est_to_ref": [
+          0,
+          1,
+          2
+        ],
+        "oracle_256ms_sisnri_db": 3.937302729410368,
+        "oracle_256ms_ch_sisnri_db": [
+          3.546761117257885,
+          4.576825738219345,
+          3.6883213327538753
+        ],
+        "channel_switch_rate": 0.6918068366793272,
+        "perm_loss_gap_db": 3.76660723056157,
+        "elapsed_sec": 31.823946700000306,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\ar_rgb_ep41\\part4.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\ar_rgb_ep41_oracle256ms\\part4.npz"
+      },
+      "rep_part1": {
+        "n_samples_8k": 1000000,
+        "duration_sec": 125.0,
+        "n_env_frames": 7814,
+        "n_blocks_256ms": 489,
+        "blind_sisnri_db": -0.7412192438777657,
+        "blind_ch_sisnri_db": [
+          0.6404973428077119,
+          -0.31152963794859323,
+          -2.552625436492416
+        ],
+        "global_perm": [
+          2,
+          1,
+          0
+        ],
+        "global_perm_est_to_ref": [
+          2,
+          1,
+          0
+        ],
+        "oracle_256ms_sisnri_db": 4.068652580637872,
+        "oracle_256ms_ch_sisnri_db": [
+          3.6852548730975037,
+          4.362878608541725,
+          4.1578242602743885
+        ],
+        "channel_switch_rate": 0.7479508196721312,
+        "perm_loss_gap_db": 4.809871824515638,
+        "elapsed_sec": 8.564182699999947,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\ar_rgb_ep41\\rep_part1.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\ar_rgb_ep41_oracle256ms\\rep_part1.npz"
+      },
+      "rep_part2": {
+        "n_samples_8k": 1000000,
+        "duration_sec": 125.0,
+        "n_env_frames": 7814,
+        "n_blocks_256ms": 489,
+        "blind_sisnri_db": 0.01144819286588102,
+        "blind_ch_sisnri_db": [
+          -1.9143201153447436,
+          1.0196129485938763,
+          0.9290517453485103
+        ],
+        "global_perm": [
+          0,
+          1,
+          2
+        ],
+        "global_perm_est_to_ref": [
+          0,
+          1,
+          2
+        ],
+        "oracle_256ms_sisnri_db": 4.421079166510612,
+        "oracle_256ms_ch_sisnri_db": [
+          4.011181076016009,
+          4.786112315394961,
+          4.4659441081208655
+        ],
+        "channel_switch_rate": 0.7213114754098361,
+        "perm_loss_gap_db": 4.409630973644731,
+        "elapsed_sec": 8.260408199999802,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\ar_rgb_ep41\\rep_part2.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\ar_rgb_ep41_oracle256ms\\rep_part2.npz"
+      },
+      "rep_part3": {
+        "n_samples_8k": 1000000,
+        "duration_sec": 125.0,
+        "n_env_frames": 7814,
+        "n_blocks_256ms": 489,
+        "blind_sisnri_db": 0.3197454245978246,
+        "blind_ch_sisnri_db": [
+          -0.6465811345355492,
+          2.0600699025898885,
+          -0.45425249426086545
+        ],
+        "global_perm": [
+          2,
+          1,
+          0
+        ],
+        "global_perm_est_to_ref": [
+          2,
+          1,
+          0
+        ],
+        "oracle_256ms_sisnri_db": 3.825008018508694,
+        "oracle_256ms_ch_sisnri_db": [
+          3.5740610165607607,
+          4.252266467868825,
+          3.6486965710964974
+        ],
+        "channel_switch_rate": 0.6782786885245902,
+        "perm_loss_gap_db": 3.5052625939108695,
+        "elapsed_sec": 8.09676809999928,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\ar_rgb_ep41\\rep_part3.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\ar_rgb_ep41_oracle256ms\\rep_part3.npz"
+      },
+      "rep_part4": {
+        "n_samples_8k": 1000000,
+        "duration_sec": 125.0,
+        "n_env_frames": 7814,
+        "n_blocks_256ms": 489,
+        "blind_sisnri_db": -0.076326569923449,
+        "blind_ch_sisnri_db": [
+          -0.6155906642019602,
+          1.172409083646652,
+          -0.7857981292150389
+        ],
+        "global_perm": [
+          0,
+          1,
+          2
+        ],
+        "global_perm_est_to_ref": [
+          0,
+          1,
+          2
+        ],
+        "oracle_256ms_sisnri_db": 3.7117351016444147,
+        "oracle_256ms_ch_sisnri_db": [
+          3.7582236225024857,
+          4.097588030836622,
+          3.279393651594136
+        ],
+        "channel_switch_rate": 0.735655737704918,
+        "perm_loss_gap_db": 3.7880616715678634,
+        "elapsed_sec": 8.469210199999907,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\ar_rgb_ep41\\rep_part4.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\ar_rgb_ep41_oracle256ms\\rep_part4.npz"
+      }
+    }
+  },
+  "opt_a2_ep59_fp32": {
+    "model_id": "opt_a2_ep59_fp32",
+    "ckpt_path": "D:\\Project\\spmamba\\k210_distill\\output_k210\\optA2_conv12s_ft_eval\\epoch=59-best.ckpt",
+    "conf_dir": "D:\\Project\\spmamba\\k210_distill\\configs\\distill-k210-optA2-conv12s-ft-a100.yml",
+    "qat_eval": false,
+    "source_tag": "[PyTorch FP32]",
+    "n_params": 533190,
+    "mean_blind_sisnri_db": 0.08480420725371468,
+    "mean_oracle_256ms_sisnri_db": 3.6431763297427775,
+    "mean_channel_switch_rate": 0.7057197587699192,
+    "stories": {
+      "part1": {
+        "n_samples_8k": 3152000,
+        "duration_sec": 394.0,
+        "n_env_frames": 24626,
+        "n_blocks_256ms": 1540,
+        "blind_sisnri_db": 0.14910535355112206,
+        "blind_ch_sisnri_db": [
+          -0.6059861667874191,
+          0.9573596784547189,
+          0.09594254898606636
+        ],
+        "global_perm": [
+          1,
+          0,
+          2
+        ],
+        "global_perm_est_to_ref": [
+          1,
+          0,
+          2
+        ],
+        "oracle_256ms_sisnri_db": 3.7019778444963465,
+        "oracle_256ms_ch_sisnri_db": [
+          3.6615800766790554,
+          3.774355397844556,
+          3.6699980589654277
+        ],
+        "channel_switch_rate": 0.695906432748538,
+        "perm_loss_gap_db": 3.5528724909452243,
+        "elapsed_sec": 35.607923100000335,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_fp32\\part1.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_fp32_oracle256ms\\part1.npz"
+      },
+      "part2": {
+        "n_samples_8k": 3162606,
+        "duration_sec": 395.326,
+        "n_env_frames": 24709,
+        "n_blocks_256ms": 1545,
+        "blind_sisnri_db": -0.4918933105118146,
+        "blind_ch_sisnri_db": [
+          0.4092773198211952,
+          -0.41376738877369457,
+          -1.4711898625829445
+        ],
+        "global_perm": [
+          2,
+          0,
+          1
+        ],
+        "global_perm_est_to_ref": [
+          1,
+          2,
+          0
+        ],
+        "oracle_256ms_sisnri_db": 3.9936269177196047,
+        "oracle_256ms_ch_sisnri_db": [
+          3.62521468560712,
+          4.479439201336234,
+          3.8762268662154615
+        ],
+        "channel_switch_rate": 0.7085492227979274,
+        "perm_loss_gap_db": 4.485520228231419,
+        "elapsed_sec": 34.917571200000566,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_fp32\\part2.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_fp32_oracle256ms\\part2.npz"
+      },
+      "part3": {
+        "n_samples_8k": 3152358,
+        "duration_sec": 394.045,
+        "n_env_frames": 24629,
+        "n_blocks_256ms": 1540,
+        "blind_sisnri_db": 0.2586394355841484,
+        "blind_ch_sisnri_db": [
+          -0.2405909719299304,
+          1.661021967937786,
+          -0.6445126892554103
+        ],
+        "global_perm": [
+          2,
+          1,
+          0
+        ],
+        "global_perm_est_to_ref": [
+          2,
+          1,
+          0
+        ],
+        "oracle_256ms_sisnri_db": 3.390243421908466,
+        "oracle_256ms_ch_sisnri_db": [
+          2.983200510380542,
+          3.8311896180310496,
+          3.356340137313806
+        ],
+        "channel_switch_rate": 0.6933073424301495,
+        "perm_loss_gap_db": 3.1316039863243175,
+        "elapsed_sec": 35.48423390000062,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_fp32\\part3.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_fp32_oracle256ms\\part3.npz"
+      },
+      "part4": {
+        "n_samples_8k": 3775408,
+        "duration_sec": 471.926,
+        "n_env_frames": 29497,
+        "n_blocks_256ms": 1844,
+        "blind_sisnri_db": 0.4364367411168941,
+        "blind_ch_sisnri_db": [
+          -1.0418390675128348,
+          2.062828250083634,
+          0.2883210407798833
+        ],
+        "global_perm": [
+          0,
+          1,
+          2
+        ],
+        "global_perm_est_to_ref": [
+          0,
+          1,
+          2
+        ],
+        "oracle_256ms_sisnri_db": 3.6421409951785346,
+        "oracle_256ms_ch_sisnri_db": [
+          3.238427098385816,
+          4.425068933133828,
+          3.2629269540159593
+        ],
+        "channel_switch_rate": 0.6668475311991319,
+        "perm_loss_gap_db": 3.2057042540616405,
+        "elapsed_sec": 41.45467050000025,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_fp32\\part4.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_fp32_oracle256ms\\part4.npz"
+      },
+      "rep_part1": {
+        "n_samples_8k": 1000000,
+        "duration_sec": 125.0,
+        "n_env_frames": 7814,
+        "n_blocks_256ms": 489,
+        "blind_sisnri_db": -0.7232676920085677,
+        "blind_ch_sisnri_db": [
+          0.7028419730479953,
+          0.4716644525496103,
+          -3.3443095016233086
+        ],
+        "global_perm": [
+          2,
+          1,
+          0
+        ],
+        "global_perm_est_to_ref": [
+          2,
+          1,
+          0
+        ],
+        "oracle_256ms_sisnri_db": 3.508650351456401,
+        "oracle_256ms_ch_sisnri_db": [
+          3.052639547345204,
+          3.783630551357147,
+          3.689680955666852
+        ],
+        "channel_switch_rate": 0.7295081967213115,
+        "perm_loss_gap_db": 4.231918043464969,
+        "elapsed_sec": 11.080361399999674,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_fp32\\rep_part1.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_fp32_oracle256ms\\rep_part1.npz"
+      },
+      "rep_part2": {
+        "n_samples_8k": 1000000,
+        "duration_sec": 125.0,
+        "n_env_frames": 7814,
+        "n_blocks_256ms": 489,
+        "blind_sisnri_db": -0.06953759947963316,
+        "blind_ch_sisnri_db": [
+          -2.9499431170202293,
+          1.6953710889323184,
+          1.0459592296490114
+        ],
+        "global_perm": [
+          0,
+          1,
+          2
+        ],
+        "global_perm_est_to_ref": [
+          0,
+          1,
+          2
+        ],
+        "oracle_256ms_sisnri_db": 4.060112226074503,
+        "oracle_256ms_ch_sisnri_db": [
+          3.5089545602148866,
+          4.7192376750601985,
+          3.9521444429484247
+        ],
+        "channel_switch_rate": 0.7172131147540983,
+        "perm_loss_gap_db": 4.129649825554137,
+        "elapsed_sec": 11.183964199999537,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_fp32\\rep_part2.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_fp32_oracle256ms\\rep_part2.npz"
+      },
+      "rep_part3": {
+        "n_samples_8k": 1000000,
+        "duration_sec": 125.0,
+        "n_env_frames": 7814,
+        "n_blocks_256ms": 489,
+        "blind_sisnri_db": 0.7833416322935602,
+        "blind_ch_sisnri_db": [
+          0.10070524957402105,
+          2.6635014083104935,
+          -0.41418176100383386
+        ],
+        "global_perm": [
+          2,
+          1,
+          0
+        ],
+        "global_perm_est_to_ref": [
+          2,
+          1,
+          0
+        ],
+        "oracle_256ms_sisnri_db": 3.607143907132748,
+        "oracle_256ms_ch_sisnri_db": [
+          3.085764979718701,
+          4.432306559454734,
+          3.303360182224808
+        ],
+        "channel_switch_rate": 0.6987704918032787,
+        "perm_loss_gap_db": 2.8238022748391876,
+        "elapsed_sec": 10.849022299999888,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_fp32\\rep_part3.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_fp32_oracle256ms\\rep_part3.npz"
+      },
+      "rep_part4": {
+        "n_samples_8k": 1000000,
+        "duration_sec": 125.0,
+        "n_env_frames": 7814,
+        "n_blocks_256ms": 489,
+        "blind_sisnri_db": 0.3356090974840081,
+        "blind_ch_sisnri_db": [
+          -0.18830119532869283,
+          1.424298144740845,
+          -0.2291696569601278
+        ],
+        "global_perm": [
+          0,
+          1,
+          2
+        ],
+        "global_perm_est_to_ref": [
+          0,
+          1,
+          2
+        ],
+        "oracle_256ms_sisnri_db": 3.2415149739756175,
+        "oracle_256ms_ch_sisnri_db": [
+          3.4967344361715726,
+          3.630615495814306,
+          2.597194989940974
+        ],
+        "channel_switch_rate": 0.735655737704918,
+        "perm_loss_gap_db": 2.9059058764916093,
+        "elapsed_sec": 12.877770099999907,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_fp32\\rep_part4.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_fp32_oracle256ms\\rep_part4.npz"
+      }
+    }
+  },
+  "opt_a2_ep59_qat": {
+    "model_id": "opt_a2_ep59_qat",
+    "ckpt_path": "D:\\Project\\spmamba\\k210_distill\\output_k210\\optA2_conv12s_ft_eval\\epoch=59-best.ckpt",
+    "conf_dir": "D:\\Project\\spmamba\\k210_distill\\configs\\distill-k210-optA2-conv12s-ft-a100.yml",
+    "qat_eval": true,
+    "source_tag": "[PyTorch QAT INT8]",
+    "n_params": 533190,
+    "mean_blind_sisnri_db": -0.44267283199395346,
+    "mean_oracle_256ms_sisnri_db": 3.606052820188995,
+    "mean_channel_switch_rate": 0.7096628213642804,
+    "stories": {
+      "part1": {
+        "n_samples_8k": 3152000,
+        "duration_sec": 394.0,
+        "n_env_frames": 24626,
+        "n_blocks_256ms": 1540,
+        "blind_sisnri_db": -0.18421268346255978,
+        "blind_ch_sisnri_db": [
+          -0.6626119591043085,
+          0.1288303603148253,
+          -0.018856451598196156
+        ],
+        "global_perm": [
+          1,
+          0,
+          2
+        ],
+        "global_perm_est_to_ref": [
+          1,
+          0,
+          2
+        ],
+        "oracle_256ms_sisnri_db": 3.6752557590348403,
+        "oracle_256ms_ch_sisnri_db": [
+          3.6387820819390253,
+          3.722273211292236,
+          3.66471198387326
+        ],
+        "channel_switch_rate": 0.6907082521117609,
+        "perm_loss_gap_db": 3.8594684424974,
+        "elapsed_sec": 67.11919490000037,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_qat\\part1.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_qat_oracle256ms\\part1.npz"
+      },
+      "part2": {
+        "n_samples_8k": 3162606,
+        "duration_sec": 395.326,
+        "n_env_frames": 24709,
+        "n_blocks_256ms": 1545,
+        "blind_sisnri_db": -0.9946166538676094,
+        "blind_ch_sisnri_db": [
+          0.24498497000519803,
+          -1.683022620976021,
+          -1.5458123106320052
+        ],
+        "global_perm": [
+          2,
+          0,
+          1
+        ],
+        "global_perm_est_to_ref": [
+          1,
+          2,
+          0
+        ],
+        "oracle_256ms_sisnri_db": 3.973964912660415,
+        "oracle_256ms_ch_sisnri_db": [
+          3.6276017321197704,
+          4.404943270961698,
+          3.889349734899775
+        ],
+        "channel_switch_rate": 0.7059585492227979,
+        "perm_loss_gap_db": 4.968581566528024,
+        "elapsed_sec": 66.73598969999966,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_qat\\part2.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_qat_oracle256ms\\part2.npz"
+      },
+      "part3": {
+        "n_samples_8k": 3152358,
+        "duration_sec": 394.045,
+        "n_env_frames": 24629,
+        "n_blocks_256ms": 1540,
+        "blind_sisnri_db": -0.09362593060410222,
+        "blind_ch_sisnri_db": [
+          -0.3404952499558722,
+          1.5838631969009032,
+          -1.5242457387573376
+        ],
+        "global_perm": [
+          2,
+          1,
+          0
+        ],
+        "global_perm_est_to_ref": [
+          2,
+          1,
+          0
+        ],
+        "oracle_256ms_sisnri_db": 3.3490300838575577,
+        "oracle_256ms_ch_sisnri_db": [
+          2.9284204401169425,
+          3.8052389843898333,
+          3.3134308270658965
+        ],
+        "channel_switch_rate": 0.6946068875893437,
+        "perm_loss_gap_db": 3.44265601446166,
+        "elapsed_sec": 62.83104889999959,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_qat\\part3.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_qat_oracle256ms\\part3.npz"
+      },
+      "part4": {
+        "n_samples_8k": 3775408,
+        "duration_sec": 471.926,
+        "n_env_frames": 29497,
+        "n_blocks_256ms": 1844,
+        "blind_sisnri_db": 0.08731861124596348,
+        "blind_ch_sisnri_db": [
+          -1.8877008971387195,
+          1.9375639730037297,
+          0.21209275787288018
+        ],
+        "global_perm": [
+          0,
+          1,
+          2
+        ],
+        "global_perm_est_to_ref": [
+          0,
+          1,
+          2
+        ],
+        "oracle_256ms_sisnri_db": 3.606355612829893,
+        "oracle_256ms_ch_sisnri_db": [
+          3.1970642172366777,
+          4.392057831823279,
+          3.2299447894297226
+        ],
+        "channel_switch_rate": 0.6782419967444384,
+        "perm_loss_gap_db": 3.5190370015839294,
+        "elapsed_sec": 77.07931379999991,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_qat\\part4.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_qat_oracle256ms\\part4.npz"
+      },
+      "rep_part1": {
+        "n_samples_8k": 1000000,
+        "duration_sec": 125.0,
+        "n_env_frames": 7814,
+        "n_blocks_256ms": 489,
+        "blind_sisnri_db": -1.7442723541187952,
+        "blind_ch_sisnri_db": [
+          -5.050090442371998,
+          0.36018140219593153,
+          -0.5429080221803195
+        ],
+        "global_perm": [
+          0,
+          1,
+          2
+        ],
+        "global_perm_est_to_ref": [
+          0,
+          1,
+          2
+        ],
+        "oracle_256ms_sisnri_db": 3.4447630872298274,
+        "oracle_256ms_ch_sisnri_db": [
+          2.984487213732438,
+          3.75532018857876,
+          3.594481859378284
+        ],
+        "channel_switch_rate": 0.7397540983606558,
+        "perm_loss_gap_db": 5.189035441348622,
+        "elapsed_sec": 21.275239699999474,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_qat\\rep_part1.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_qat_oracle256ms\\rep_part1.npz"
+      },
+      "rep_part2": {
+        "n_samples_8k": 1000000,
+        "duration_sec": 125.0,
+        "n_env_frames": 7814,
+        "n_blocks_256ms": 489,
+        "blind_sisnri_db": -1.0391377245865558,
+        "blind_ch_sisnri_db": [
+          -5.570805241084681,
+          1.5275717207235613,
+          0.9258203466014527
+        ],
+        "global_perm": [
+          0,
+          1,
+          2
+        ],
+        "global_perm_est_to_ref": [
+          0,
+          1,
+          2
+        ],
+        "oracle_256ms_sisnri_db": 4.032945063733429,
+        "oracle_256ms_ch_sisnri_db": [
+          3.4438845502977076,
+          4.678947433023742,
+          3.9760032078788368
+        ],
+        "channel_switch_rate": 0.7233606557377049,
+        "perm_loss_gap_db": 5.072082788319985,
+        "elapsed_sec": 19.99894310000036,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_qat\\rep_part2.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_qat_oracle256ms\\rep_part2.npz"
+      },
+      "rep_part3": {
+        "n_samples_8k": 1000000,
+        "duration_sec": 125.0,
+        "n_env_frames": 7814,
+        "n_blocks_256ms": 489,
+        "blind_sisnri_db": 0.44526395078398,
+        "blind_ch_sisnri_db": [
+          0.003973868191494034,
+          2.6250723835703105,
+          -1.2932543994098644
+        ],
+        "global_perm": [
+          2,
+          1,
+          0
+        ],
+        "global_perm_est_to_ref": [
+          2,
+          1,
+          0
+        ],
+        "oracle_256ms_sisnri_db": 3.591040505777423,
+        "oracle_256ms_ch_sisnri_db": [
+          3.0960872523261354,
+          4.428970416948298,
+          3.2480638480578357
+        ],
+        "channel_switch_rate": 0.7008196721311475,
+        "perm_loss_gap_db": 3.145776554993443,
+        "elapsed_sec": 19.878736699999536,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_qat\\rep_part3.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_qat_oracle256ms\\rep_part3.npz"
+      },
+      "rep_part4": {
+        "n_samples_8k": 1000000,
+        "duration_sec": 125.0,
+        "n_env_frames": 7814,
+        "n_blocks_256ms": 489,
+        "blind_sisnri_db": -0.018099871341948754,
+        "blind_ch_sisnri_db": [
+          -1.0320967047137444,
+          1.292391198196314,
+          -0.314594107508416
+        ],
+        "global_perm": [
+          0,
+          1,
+          2
+        ],
+        "global_perm_est_to_ref": [
+          0,
+          1,
+          2
+        ],
+        "oracle_256ms_sisnri_db": 3.175067536388576,
+        "oracle_256ms_ch_sisnri_db": [
+          3.420893293614104,
+          3.5914056205832368,
+          2.512903694968386
+        ],
+        "channel_switch_rate": 0.7438524590163934,
+        "perm_loss_gap_db": 3.1931674077305248,
+        "elapsed_sec": 17.768907800000306,
+        "blind_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_qat\\rep_part4.npz",
+        "oracle_npz": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\sep_cache\\opt_a2_ep59_qat_oracle256ms\\rep_part4.npz"
+      }
+    }
+  }
+}

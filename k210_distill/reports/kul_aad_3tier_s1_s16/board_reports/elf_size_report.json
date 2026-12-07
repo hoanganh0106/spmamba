@@ -1,0 +1,28 @@
+{
+  "ar_rgb": {
+    "mode": "ar_rgb",
+    "proj_name": "kul_eval_ar_rgb_ep41",
+    "bin_path": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\fw_build\\kul_eval_ar_rgb_ep41\\kul_eval_ar_rgb_ep41.bin",
+    "bin_bytes": 1356856,
+    "elf_path": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\fw_build\\kul_eval_ar_rgb_ep41\\kul_eval_ar_rgb_ep41",
+    "text_bytes": 1199013,
+    "data_bytes": 157776,
+    "bss_bytes": 93744,
+    "total_static_bytes": 1450533,
+    "total_static_mib": 1.3833,
+    "sram_headroom_mib": 4.6167
+  },
+  "opt_a2": {
+    "mode": "opt_a2",
+    "proj_name": "kul_eval_opt_a2_ep59",
+    "bin_path": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\fw_build\\kul_eval_opt_a2_ep59\\kul_eval_opt_a2_ep59.bin",
+    "bin_bytes": 2671800,
+    "elf_path": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\fw_build\\kul_eval_opt_a2_ep59\\kul_eval_opt_a2_ep59",
+    "text_bytes": 2513957,
+    "data_bytes": 157760,
+    "bss_bytes": 194448,
+    "total_static_bytes": 2866165,
+    "total_static_mib": 2.7334,
+    "sram_headroom_mib": 3.2666
+  }
+}

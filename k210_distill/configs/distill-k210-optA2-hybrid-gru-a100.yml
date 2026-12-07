@@ -1,0 +1,93 @@
+# Phương án A2 — K210HybridAttnStreamNet (Encoder .kmodel + C FPU Causal Attention/GRU 16x4 + Decoder .kmodel):
+#   - Encoder KPU [1, 128, 32] -> [48, 16, 4] (`QuantizedConv2D == 0`, 0.81 MiB SRAM).
+#   - Tầng C FPU tại cổ chai `16x4`: 4-head Intra-Frame Subband Self-Attention + Continuous-State
+#     Causal GRU (`gru_hidden=128`) đồng bộ thời gian tại `t'=1`, giữ danh tính 3 người qua khoảng lặng dài.
+#   - Decoder KPU [4, 128, 32] -> [3, 128, 32] ghép tách biệt [Mix_norm, Guide_0, Guide_1, Guide_2].
+audionet:
+  audionet_name: K210HybridAttnStreamNet
+  audionet_config:
+    input_dim: 129
+    n_srcs: 3
+    n_fft: 256
+    stride: 128
+    sample_rate: 8000
+    enc_channels: [16, 32, 48]
+    enc_mid_channels: [12, 16, 24]
+    latent_ch: 48
+    n_heads: 4
+    gru_hidden: 128
+    guidance_ch: 3
+    dec_in_channels: 4
+    dec_channels: [16, 32, 48]
+    dec_mid_channels: [12, 16, 24]
+    dec_bottleneck_ch: 64
+    dec_bottleneck_blocks: 4
+    mix_clip_max: 2.6
+    qat_enabled: false
+    frontend:
+      pcm_gain: 1.0
+      feature_mean: 0.0
+      feature_std: 1.0
+sequence:
+  enabled: true
+  use_scale_normalized_l1: true
+  supervise_full_window32: false
+  window32_loss_weight: 0.0
+  overlap_cons_weight: 0.0
+  worst_half_weight: 0.0
+  mixture_consistency_weight: 0.0
+  centroid_tiebreak_weight: 0.15
+  teacher_min_sisdr_db: 0.0
+  gain_augment_db: 12.0
+distill:
+  enabled: true
+  teacher_ckpt: /home/user05/my_project/output/epoch=91-best.ckpt
+  init_ckpt: null
+  student_sample_rate: 8000
+  alpha_hard: 1.0
+  beta_tea_wav: 0.15
+  gamma_tea_mag: 0.2
+  delta_tile_t32: 0.0
+  qat_start_epoch: 5
+dynamic_mix:
+  enabled: false
+loss:
+  train:
+    loss_func: PITLossWrapper
+    sdr_type: pairwise_neg_sisdr
+    config: {pit_from: pw_mtx, threshold_byloss: false}
+  val:
+    loss_func: PITLossWrapper
+    sdr_type: pairwise_neg_sisdr
+    config: {pit_from: pw_mtx, threshold_byloss: false}
+training:
+  system: DistillLightningModule
+  gpus: [0]
+  epochs: 200
+  precision: 32-true
+  accumulate_grad_batches: 1
+  early_stop:
+    monitor: val_loss/dataloader_idx_0
+    mode: min
+    patience: 18
+optimizer: {optim_name: adamw, lr: 0.0008, weight_decay: 0.0001}
+scheduler:
+  sche_name: ReduceLROnPlateau
+  sche_config: {patience: 5, factor: 0.5, min_lr: 0.000001}
+datamodule:
+  data_name: H5DataModule
+  data_config:
+    h5_path: /home/user05/my_project/data/data_30h.h5
+    n_src: 3
+    sample_rate: 16000
+    segment: 4.0
+    normalize_audio: false
+    batch_size: 20
+    num_workers: 12
+    pin_memory: true
+    persistent_workers: true
+    val_ratio: 0.1
+    test_ratio: 0.05
+    seed: 42
+exp: {exp_name: K210-OptA2-Hybrid-AttnGRU-A100}
+logger: {enabled: false}

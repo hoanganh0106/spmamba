@@ -45,9 +45,14 @@ __MACOSX/
 Thumbs.db
 Desktop.ini
 
-# AI assistants / local agent workspaces
+# AI assistants / local agent & tool workspaces
 .claude/
 .codex/
 .cursor/
 .trellis/
+.codegraph/
+.pytest_cache/
+*/.pytest_cache/
+node_modules/
+**/node_modules/
 AGENTS.md

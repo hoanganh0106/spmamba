@@ -1,0 +1,91 @@
+# Path A (Self-Mask Shuffle): Sửa dứt điểm lỗi IRM shortcut của Follow v1/v2.
+#   - Bỏ hoàn toàn ideal_ratio_masks (IRM) khỏi phản hồi G/B lúc train lẫn lúc validation.
+#   - Lấy chính mặt nạ tự dự đoán của khối k-1 (`new_16.detach().clamp(0,1)`), tráo 3 kênh sang thứ tự
+#     ngẫu nhiên `slot_to_ref` rồi đưa vào G/B (kèm `profile_feedback: true` ở nửa phải) của khối k.
+#   - 70% batch chạy Self-Mask Shuffle (dạy đọc G/B thật), 30% batch chạy tự do (tránh lệch chuỗi).
+#   - Tắt centroid_tiebreak_weight (0.0) để khối 0 không xung đột định tuyến G/B.
+#   - ModelCheckpoint / EarlyStopping theo dõi val_path_a_score/dataloader_idx_0 (= 0.5*val_loss + 0.5*val_self_follow_loss).
+audionet:
+  audionet_name: K210U2StreamNet
+  audionet_config:
+    input_dim: 129
+    n_srcs: 3
+    n_fft: 256
+    stride: 128
+    sample_rate: 8000
+    channels: [16, 32, 48]
+    mid_channels: [12, 16, 24]
+    bottleneck_ch: 64
+    autoregressive_rgb: true
+    profile_feedback: true
+    qat_enabled: false
+    frontend:
+      pcm_gain: 1.0
+      feature_mean: 0.0
+      feature_std: 1.0
+sequence:
+  enabled: true
+  use_scale_normalized_l1: true
+  mixture_consistency_weight: 0.0
+  centroid_tiebreak_weight: 0.0
+  teacher_min_sisdr_db: 0.0
+  gain_augment_db: 15.0
+  oracle_feedback:
+    prob_start: 1.0
+    prob_end: 1.0
+    decay_epochs: 0
+    random_order: true
+    follow_batch_ratio: 0.7
+    self_mask_shuffle: true
+distill:
+  enabled: true
+  teacher_ckpt: /home/user05/my_project/output/epoch=91-best.ckpt
+  init_ckpt: /home/user05/my_project/runs/k210-ar-rgb-20261118-01/checkpoints/epoch=41-best.ckpt
+  student_sample_rate: 8000
+  alpha_hard: 1.0
+  beta_tea_wav: 0.15
+  gamma_tea_mag: 0.2
+  delta_tile_t32: 0.0
+  qat_start_epoch: 0
+dynamic_mix:
+  enabled: false
+loss:
+  train:
+    loss_func: PITLossWrapper
+    sdr_type: pairwise_neg_sisdr
+    config: {pit_from: pw_mtx, threshold_byloss: false}
+  val:
+    loss_func: PITLossWrapper
+    sdr_type: pairwise_neg_sisdr
+    config: {pit_from: pw_mtx, threshold_byloss: false}
+training:
+  system: DistillLightningModule
+  gpus: [0]
+  epochs: 200
+  precision: 32-true
+  accumulate_grad_batches: 1
+  early_stop:
+    monitor: val_path_a_score/dataloader_idx_0
+    mode: min
+    patience: 15
+optimizer: {optim_name: adamw, lr: 0.0003, weight_decay: 0.0001}
+scheduler:
+  sche_name: ReduceLROnPlateau
+  sche_config: {patience: 5, factor: 0.5, min_lr: 0.000001}
+datamodule:
+  data_name: H5DataModule
+  data_config:
+    h5_path: /home/user05/my_project/data/data_30h.h5
+    n_src: 3
+    sample_rate: 16000
+    segment: 4.0
+    normalize_audio: false
+    batch_size: 24
+    num_workers: 12
+    pin_memory: true
+    persistent_workers: true
+    val_ratio: 0.1
+    test_ratio: 0.05
+    seed: 42
+exp: {exp_name: K210-U2Stream-AR-RGB-SelfShuffle-A100}
+logger: {enabled: false}

@@ -31,7 +31,9 @@ import look2hear.losses
 import look2hear.models
 import look2hear.system
 from look2hear.system import load_teacher_model, make_optimizer
-from look2hear.utils import print_only
+from pytorch_lightning.utilities import rank_zero_only
+
+print_only = rank_zero_only(print)
 
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 warnings.filterwarnings("ignore")
@@ -72,6 +74,11 @@ parser.add_argument(
     "--resume_ckpt",
     default=None,
     help="Đường dẫn tường minh tới checkpoint cần resume",
+)
+parser.add_argument(
+    "--init_ckpt",
+    default=None,
+    help="Đường dẫn checkpoint khởi tạo trọng số Student cho fine-tune (ghi đè distill.init_ckpt)",
 )
 parser.add_argument(
     "--wandb",
@@ -170,11 +177,20 @@ def main(config):
         **audionet_cfg,
     )
 
-    # Khởi tạo Teacher Model (nếu bật chưng cất)
+    # Khởi tạo trọng số fine-tune (bỏ qua nếu đang resume dở từ checkpoint_dir)
     distill_cfg = config.get("distill", {})
-    init_ckpt = distill_cfg.get("init_ckpt")
-    if init_ckpt and os.path.isfile(init_ckpt) and not config["main_args"].get("resume_ckpt"):
-        print_only(f"[Warm-Start] Loading pretrained KPU Conv2D weights from <{init_ckpt}>")
+    init_ckpt = config["main_args"].get("init_ckpt") or distill_cfg.get("init_ckpt")
+    has_resume_target = bool(config["main_args"].get("resume_ckpt"))
+    if not has_resume_target and config["main_args"].get("resume"):
+        exp_probe = config["main_args"].get("checkpoint_dir") or os.path.join(
+            os.getcwd(), "Experiments", "checkpoint", config["exp"]["exp_name"]
+        )
+        if os.path.isdir(exp_probe) and glob.glob(os.path.join(exp_probe, "*.ckpt")):
+            has_resume_target = True
+    if init_ckpt and not has_resume_target:
+        if not os.path.isfile(init_ckpt):
+            raise FileNotFoundError(f"init_ckpt configured but file not found: {init_ckpt}")
+        print_only(f"[Warm-Start] Loading pretrained Student weights from <{init_ckpt}>")
         try:
             raw_init = torch.load(init_ckpt, map_location="cpu", weights_only=False)
         except TypeError:
@@ -186,6 +202,11 @@ def main(config):
                 clean_sd[k[len("audio_model.") :]] = v
             elif not k.startswith("resampler.") and not k.startswith("pit_aligner."):
                 clean_sd[k] = v
+        if distill_cfg.get("warmstart_mix_rgb", False):
+            w_key = "enc1.conv_in.conv.weight"
+            if w_key in clean_sd and clean_sd[w_key].shape[1] == 3:
+                clean_sd[w_key] = (clean_sd[w_key][:, 0:1] / 3.0).repeat(1, 3, 1, 1)
+                print_only("[Warm-Start] Converted enc1.conv_in G/B weights -> symmetric [Mix, Mix, Mix]")
         missing, unexpected = model.load_state_dict(clean_sd, strict=False)
         print_only(
             f"[Warm-Start] Loaded {len(clean_sd) - len(unexpected)} tensors "
@@ -312,11 +333,16 @@ def main(config):
             continue
         os.remove(old_last)
 
+    es_cfg = config["training"].get("early_stop") or {}
+    ckpt_monitor = es_cfg.get("monitor", "val_loss/dataloader_idx_0")
+    ckpt_mode = es_cfg.get("mode", "min")
+    system.default_monitor = ckpt_monitor
+
     checkpoint = ModelCheckpoint(
         checkpoint_dir,
         filename="{epoch}-best",
-        monitor="val_loss/dataloader_idx_0",
-        mode="min",
+        monitor=ckpt_monitor,
+        mode=ckpt_mode,
         save_top_k=5,
         verbose=True,
         save_last=True,
@@ -407,6 +433,8 @@ def build_config_from_args(args) -> dict:
         arg_dic["main_args"]["resume"] = True
     if args.resume_ckpt:
         arg_dic["main_args"]["resume_ckpt"] = os.path.expanduser(args.resume_ckpt)
+    if args.init_ckpt:
+        arg_dic["main_args"]["init_ckpt"] = os.path.expanduser(args.init_ckpt)
     if args.wandb:
         arg_dic.setdefault("logger", {})
         arg_dic["logger"]["enabled"] = True

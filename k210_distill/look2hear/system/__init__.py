@@ -6,14 +6,22 @@
 ###
 
 
-from .optimizers import make_optimizer
-from .audio_litmodule import AudioLightningModule
-from .distill_litmodule import DistillLightningModule, load_teacher_model
+_LAZY = {
+    'make_optimizer': '.optimizers',
+    'AudioLightningModule': '.audio_litmodule',
+    'DistillLightningModule': '.distill_litmodule',
+    'load_teacher_model': '.distill_litmodule',
+    'DPTNetScheduler': '.schedulers',
+}
 
-try:
-    from .schedulers import DPTNetScheduler
-except ImportError:
-    DPTNetScheduler = None
+
+def __getattr__(name):
+    if name not in _LAZY:
+        raise AttributeError(name)
+    from importlib import import_module
+    value = getattr(import_module(_LAZY[name], __name__), name)
+    globals()[name] = value
+    return value
 
 __all__ = [
     "make_optimizer",

@@ -1,0 +1,56 @@
+{
+  "encoder": {
+    "kmodel_path": "d:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\a2_export\\optA2_ep59_enc.kmodel",
+    "kmodel_bytes": 93992,
+    "working_mem_bytes": 851968,
+    "working_mem_mib": 0.8125,
+    "q_min": 0.0,
+    "q_max": 0.9747839570045471,
+    "QuantizedConv2D": 0,
+    "KPUConv2D": 45,
+    "KPUUpload": 16,
+    "ncc_infer_4_mean_mae": 0.078629,
+    "ncc_infer_4_mean_cos": 0.992683,
+    "top_ops": {
+      "KPUConv2D": 45,
+      "Dequantize": 19,
+      "Ignore": 17,
+      "KPUUpload": 16,
+      "Quantize": 13,
+      "StridedSlice": 8,
+      "NNILUnaryMethod": 8,
+      "ResizeImage": 5,
+      "Concat": 5,
+      "QuantizedBinary": 3,
+      "Input": 1,
+      "Output": 1
+    }
+  },
+  "decoder": {
+    "kmodel_path": "d:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\a2_export\\optA2_ep59_dec.kmodel",
+    "kmodel_bytes": 262488,
+    "working_mem_bytes": 1048576,
+    "working_mem_mib": 1.0,
+    "q_min": 0.0,
+    "q_max": 0.9764705896377563,
+    "QuantizedConv2D": 0,
+    "KPUConv2D": 101,
+    "KPUUpload": 34,
+    "ncc_infer_4_mean_mae": 0.001611,
+    "ncc_infer_4_mean_cos": 0.992592,
+    "top_ops": {
+      "KPUConv2D": 101,
+      "Dequantize": 40,
+      "Ignore": 35,
+      "KPUUpload": 34,
+      "Quantize": 27,
+      "StridedSlice": 13,
+      "NNILUnaryMethod": 13,
+      "ResizeImage": 13,
+      "Concat": 13,
+      "QuantizedBinary": 11,
+      "Constant": 4,
+      "TableLookup1D": 4
+    }
+  }
+}

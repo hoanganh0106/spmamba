@@ -1,0 +1,93 @@
+# Follow v2: Sửa 4 lỗi kỹ thuật của Job 16960 (follow v1):
+#   1. Tách 50% batch Teacher-Forcing Random-Order (oracle_prob=1.0, không phạt nhầm khối lệch)
+#      và 50% batch Free-Running tự hồi quy (oracle_prob=0.0, giữ độ nét tách âm + bỏ exposure bias).
+#   2. Khối 0 [0:2048] tách khỏi slot_to_ref trong cả hard loss, spectral_l1 và KD; đuôi [2048:] dùng
+#      fixed_order_sequence_loss (đủ cả global + local 256 ms khớp sequence_pit).
+#   3. Warm-start từ epoch=40-best.ckpt (đã qua 35 epoch QAT) với qat_start_epoch: 0 và lr: 0.0003
+#      để đồng bộ train/val ngay epoch 0 và không sốc trọng số tách âm sẵn có.
+#   4. Validation tự động đo thêm val_follow_loss và val_gb_swap_rate.
+# Đầu vào KPU vẫn cố định [3, 128, 32]; số tham số không đổi.
+audionet:
+  audionet_name: K210U2StreamNet
+  audionet_config:
+    input_dim: 129
+    n_srcs: 3
+    n_fft: 256
+    stride: 128
+    sample_rate: 8000
+    channels: [16, 32, 48]
+    mid_channels: [12, 16, 24]
+    bottleneck_ch: 64
+    autoregressive_rgb: true
+    profile_feedback: true
+    qat_enabled: false
+    frontend:
+      pcm_gain: 1.0
+      feature_mean: 0.0
+      feature_std: 1.0
+sequence:
+  enabled: true
+  use_scale_normalized_l1: true
+  mixture_consistency_weight: 0.0
+  centroid_tiebreak_weight: 2.0
+  teacher_min_sisdr_db: 0.0
+  gain_augment_db: 15.0
+  oracle_feedback:
+    prob_start: 1.0
+    prob_end: 1.0
+    decay_epochs: 0
+    random_order: true
+    follow_batch_ratio: 0.5
+    oracle_noise_std: 0.05
+distill:
+  enabled: true
+  teacher_ckpt: /home/user05/my_project/output/epoch=91-best.ckpt
+  init_ckpt: /home/user05/my_project/runs/k210-ar-rgb-20261118-01/checkpoints/epoch=40-best.ckpt
+  student_sample_rate: 8000
+  alpha_hard: 1.0
+  beta_tea_wav: 0.15
+  gamma_tea_mag: 0.2
+  delta_tile_t32: 0.0
+  qat_start_epoch: 0
+dynamic_mix:
+  enabled: false
+loss:
+  train:
+    loss_func: PITLossWrapper
+    sdr_type: pairwise_neg_sisdr
+    config: {pit_from: pw_mtx, threshold_byloss: false}
+  val:
+    loss_func: PITLossWrapper
+    sdr_type: pairwise_neg_sisdr
+    config: {pit_from: pw_mtx, threshold_byloss: false}
+training:
+  system: DistillLightningModule
+  gpus: [0]
+  epochs: 200
+  precision: 32-true
+  accumulate_grad_batches: 1
+  early_stop:
+    monitor: val_loss/dataloader_idx_0
+    mode: min
+    patience: 20
+optimizer: {optim_name: adamw, lr: 0.0003, weight_decay: 0.0001}
+scheduler:
+  sche_name: ReduceLROnPlateau
+  sche_config: {patience: 6, factor: 0.5, min_lr: 0.000001}
+datamodule:
+  data_name: H5DataModule
+  data_config:
+    h5_path: /home/user05/my_project/data/data_30h.h5
+    n_src: 3
+    sample_rate: 16000
+    segment: 4.0
+    normalize_audio: false
+    batch_size: 24
+    num_workers: 12
+    pin_memory: true
+    persistent_workers: true
+    val_ratio: 0.1
+    test_ratio: 0.05
+    seed: 42
+exp: {exp_name: K210-U2Stream-AR-RGB-FollowV2-A100}
+logger: {enabled: false}

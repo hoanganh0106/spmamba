@@ -1,0 +1,153 @@
+{
+  "model": "Teacher SPMamba (16 kHz, 6,045,348 params)",
+  "ckpt": "/home/user05/my_project/output/epoch=91-best.ckpt",
+  "device": "cuda",
+  "chunk_sec": 4.0,
+  "mean_sisnri_db": 4.52588036588289,
+  "stories": {
+    "part1": {
+      "source_tag": "[A100 CUDA]",
+      "sisnri_db": 5.6339587761929435,
+      "ch_sisnri_db": [
+        4.525349299574907,
+        7.692068393887052,
+        4.684458635116869
+      ],
+      "global_perm": [
+        0,
+        1,
+        2
+      ],
+      "n_chunks": 99,
+      "n_frames_env": 24626,
+      "elapsed_sec": 30.947637951001525,
+      "npz_path": "/home/user05/tmp_kul_spmamba_eval/spmamba_teacher/part1.npz"
+    },
+    "part2": {
+      "source_tag": "[A100 CUDA]",
+      "sisnri_db": 5.344879220150865,
+      "ch_sisnri_db": [
+        4.692044770356418,
+        7.70136383028265,
+        3.6412290598135293
+      ],
+      "global_perm": [
+        0,
+        1,
+        2
+      ],
+      "n_chunks": 99,
+      "n_frames_env": 24709,
+      "elapsed_sec": 27.29372381232679,
+      "npz_path": "/home/user05/tmp_kul_spmamba_eval/spmamba_teacher/part2.npz"
+    },
+    "part3": {
+      "source_tag": "[A100 CUDA]",
+      "sisnri_db": 3.771845703592728,
+      "ch_sisnri_db": [
+        2.738573149129302,
+        5.4576238915075646,
+        3.1193400701413188
+      ],
+      "global_perm": [
+        0,
+        1,
+        2
+      ],
+      "n_chunks": 99,
+      "n_frames_env": 24629,
+      "elapsed_sec": 26.49575760215521,
+      "npz_path": "/home/user05/tmp_kul_spmamba_eval/spmamba_teacher/part3.npz"
+    },
+    "part4": {
+      "source_tag": "[A100 CUDA]",
+      "sisnri_db": 4.43515887861041,
+      "ch_sisnri_db": [
+        3.584622445984624,
+        6.1301744643219696,
+        3.5906797255246383
+      ],
+      "global_perm": [
+        0,
+        1,
+        2
+      ],
+      "n_chunks": 118,
+      "n_frames_env": 29497,
+      "elapsed_sec": 31.65668746456504,
+      "npz_path": "/home/user05/tmp_kul_spmamba_eval/spmamba_teacher/part4.npz"
+    },
+    "rep_part1": {
+      "source_tag": "[A100 CUDA]",
+      "sisnri_db": 3.953284273629949,
+      "ch_sisnri_db": [
+        2.6988883525720095,
+        6.537187092196247,
+        2.623777376121589
+      ],
+      "global_perm": [
+        0,
+        1,
+        2
+      ],
+      "n_chunks": 32,
+      "n_frames_env": 7814,
+      "elapsed_sec": 8.82936885021627,
+      "npz_path": "/home/user05/tmp_kul_spmamba_eval/spmamba_teacher/rep_part1.npz"
+    },
+    "rep_part2": {
+      "source_tag": "[A100 CUDA]",
+      "sisnri_db": 4.560673304383141,
+      "ch_sisnri_db": [
+        2.981944814128754,
+        7.905674451286672,
+        2.7944006477339967
+      ],
+      "global_perm": [
+        0,
+        1,
+        2
+      ],
+      "n_chunks": 32,
+      "n_frames_env": 7814,
+      "elapsed_sec": 8.764179525896907,
+      "npz_path": "/home/user05/tmp_kul_spmamba_eval/spmamba_teacher/rep_part2.npz"
+    },
+    "rep_part3": {
+      "source_tag": "[A100 CUDA]",
+      "sisnri_db": 4.709247089618416,
+      "ch_sisnri_db": [
+        2.9057140849823284,
+        7.005746582309195,
+        4.216280601563726
+      ],
+      "global_perm": [
+        0,
+        1,
+        2
+      ],
+      "n_chunks": 32,
+      "n_frames_env": 7814,
+      "elapsed_sec": 8.325994988903403,
+      "npz_path": "/home/user05/tmp_kul_spmamba_eval/spmamba_teacher/rep_part3.npz"
+    },
+    "rep_part4": {
+      "source_tag": "[A100 CUDA]",
+      "sisnri_db": 3.7979956808846693,
+      "ch_sisnri_db": [
+        3.6776693466201555,
+        4.876983544324849,
+        2.839334151709004
+      ],
+      "global_perm": [
+        0,
+        1,
+        2
+      ],
+      "n_chunks": 32,
+      "n_frames_env": 7814,
+      "elapsed_sec": 8.539583411067724,
+      "npz_path": "/home/user05/tmp_kul_spmamba_eval/spmamba_teacher/rep_part4.npz"
+    }
+  }
+}

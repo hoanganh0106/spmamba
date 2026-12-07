@@ -1,10 +1,10 @@
-"""Đánh giá chất lượng mô hình K210SepUNet (8 kHz): SI-SNR, SI-SNRi, SDR, SDRi & Real-Time Factor.
+"""Đánh giá chất lượng mô hình K210U2StreamNet / K210U2SepNet (8 kHz): SI-SNR, SI-SNRi, SDR, SDRi & Real-Time Factor.
 
 Chạy được trên cả cụm DGX A100 (sau khi train) VÀ trên Laptop Windows/macOS/Linux (chỉ cần CPU):
   python eval_k210.py \
-      --ckpt Experiments/checkpoint/K210-SepUNet-Distill-A100/best_model.pth \
-      --conf_dir configs/distill-k210-a100.yml \
-      --h5_path data/data.h5
+      --ckpt output_k210/a100_sequence_deploy/best_sequence.ckpt \
+      --conf_dir configs/distill-k210-u2net-sequence-a100.yml \
+      --h5_path data/data_30h.h5
 """
 
 import argparse
@@ -24,8 +24,8 @@ def evaluate_k210_model(
     max_samples: int = 0,
     save_csv: str = "",
     device_str: str = "auto",
+    qat_eval: bool = False,
 ) -> Dict[str, float]:
-    import h5py
     import numpy as np
     import torch
 
@@ -46,13 +46,18 @@ def evaluate_k210_model(
         device = torch.device(device_str)
 
     print("=" * 72)
-    print(f"[EVAL] Đang nạp K210SepUNet từ: {ckpt_path}")
-    print(f"[EVAL] Thiết bị chạy kiểm thử  : {device}")
+    print(f"[EVAL] Đang nạp mô hình Student K210 từ: {ckpt_path}")
+    print(f"[EVAL] Thiết bị chạy kiểm thử        : {device}")
     print("=" * 72)
 
     model = load_student_checkpoint(ckpt_path, conf_dir=conf_dir).to(device)
     model.eval()
-    model.export_k210 = False
+    if hasattr(model, "set_export_k210"):
+        model.set_export_k210(False)
+    else:
+        model.export_k210 = False
+    if hasattr(model, "set_qat"):
+        model.set_qat(bool(qat_eval))
 
     n_params = sum(p.numel() for p in model.parameters())
     resampler = Resampler16kTo8k().to(device)
@@ -89,17 +94,42 @@ def evaluate_k210_model(
 
     all_sisnr: List[float] = []
     all_sisnri: List[float] = []
+    all_ora256_sisnri: List[float] = []
     all_sdr: List[float] = []
     all_sdri: List[float] = []
     total_infer_sec = 0.0
     total_audio_sec = 0.0
+
+    def _block_oracle_sisnri(est_w: torch.Tensor, tgt_w: torch.Tensor, mix_rep_w: torch.Tensor, sisnr_mix_val: float, blk_len: int = 2048) -> float:
+        total_t = int(tgt_w.shape[-1])
+        n_full = total_t // blk_len
+        if n_full <= 0:
+            return -float(pit_sisdr(est_w, tgt_w).item()) - sisnr_mix_val
+        chunks_al = []
+        for b_i in range(n_full):
+            s0, s1 = b_i * blk_len, (b_i + 1) * blk_len
+            _, al_b = pit_sisdr(est_w[..., s0:s1], tgt_w[..., s0:s1], return_ests=True)
+            chunks_al.append(al_b)
+        rem = total_t - n_full * blk_len
+        if rem >= 32:
+            _, al_r = pit_sisdr(est_w[..., n_full * blk_len:], tgt_w[..., n_full * blk_len:], return_ests=True)
+            chunks_al.append(al_r)
+            tgt_eval = tgt_w
+            mix_eval = mix_rep_w
+        else:
+            tgt_eval = tgt_w[..., : n_full * blk_len]
+            mix_eval = mix_rep_w[..., : n_full * blk_len]
+        stitched_ora = torch.cat(chunks_al, dim=-1)
+        sisnr_ora = -float(pit_sisdr(stitched_ora, tgt_eval).item())
+        sisnr_m = -float(pit_sisdr(mix_eval, tgt_eval).item())
+        return sisnr_ora - sisnr_m
 
     num_total = len(eval_set)
     num_eval = min(num_total, max_samples) if max_samples > 0 else num_total
     print(f"[EVAL] Tập đánh giá: '{split}' — Số mẫu: {num_eval}/{num_total}")
 
     with open(save_csv, "w", newline="", encoding="utf-8") as csv_f:
-        fieldnames = ["snt_id", "sdr", "sdr_i", "si-snr", "si-snr_i", "infer_ms"]
+        fieldnames = ["snt_id", "sdr", "sdr_i", "si-snr", "si-snr_i", "ora256_si-snr_i", "infer_ms"]
         writer = csv.DictWriter(csv_f, fieldnames=fieldnames)
         writer.writeheader()
 
@@ -131,6 +161,7 @@ def evaluate_k210_model(
                 sisnr_est = -float(pit_sisdr(est_8k, tgt_8k).item())
                 sisnr_mix = -float(pit_sisdr(mix_rep, tgt_8k).item())
                 sisnr_i = sisnr_est - sisnr_mix
+                ora256_i = _block_oracle_sisnri(est_8k, tgt_8k, mix_rep, sisnr_mix, blk_len=2048)
 
                 # 2. Tính SDR và SDRi (dB)
                 if has_fast_bss:
@@ -147,6 +178,7 @@ def evaluate_k210_model(
 
                 all_sisnr.append(sisnr_est)
                 all_sisnri.append(sisnr_i)
+                all_ora256_sisnri.append(ora256_i)
                 all_sdr.append(sdr_est)
                 all_sdri.append(sdr_i)
 
@@ -157,6 +189,7 @@ def evaluate_k210_model(
                         "sdr_i": round(sdr_i, 4),
                         "si-snr": round(sisnr_est, 4),
                         "si-snr_i": round(sisnr_i, 4),
+                        "ora256_si-snr_i": round(ora256_i, 4),
                         "infer_ms": round(infer_sec * 1000.0, 2),
                     }
                 )
@@ -165,9 +198,8 @@ def evaluate_k210_model(
                     print(
                         f"  [{idx + 1:4d}/{num_eval:4d}] "
                         f"SI-SNRi: {np.mean(all_sisnri):+6.2f} dB | "
-                        f"SDRi: {np.mean(all_sdri):+6.2f} dB | "
-                        f"SI-SNR: {np.mean(all_sisnr):6.2f} dB | "
-                        f"SDR: {np.mean(all_sdr):6.2f} dB"
+                        f"Ora256: {np.mean(all_ora256_sisnri):+6.2f} dB | "
+                        f"SI-SNR: {np.mean(all_sisnr):6.2f} dB"
                     )
 
         summary = {
@@ -179,6 +211,8 @@ def evaluate_k210_model(
             "sisnr_std": float(np.std(all_sisnr)),
             "sisnri_avg": float(np.mean(all_sisnri)),
             "sisnri_std": float(np.std(all_sisnri)),
+            "ora256_sisnri_avg": float(np.mean(all_ora256_sisnri)),
+            "ora256_sisnri_std": float(np.std(all_ora256_sisnri)),
             "rtf": total_infer_sec / max(total_audio_sec, 1e-6),
         }
 
@@ -189,6 +223,7 @@ def evaluate_k210_model(
                 "sdr_i": round(summary["sdri_avg"], 4),
                 "si-snr": round(summary["sisnr_avg"], 4),
                 "si-snr_i": round(summary["sisnri_avg"], 4),
+                "ora256_si-snr_i": round(summary["ora256_sisnri_avg"], 4),
                 "infer_ms": round((total_infer_sec / max(num_eval, 1)) * 1000.0, 2),
             }
         )
@@ -199,38 +234,40 @@ def evaluate_k210_model(
                 "sdr_i": round(summary["sdri_std"], 4),
                 "si-snr": round(summary["sisnr_std"], 4),
                 "si-snr_i": round(summary["sisnri_std"], 4),
+                "ora256_si-snr_i": round(summary["ora256_sisnri_std"], 4),
                 "infer_ms": 0.0,
             }
         )
 
+    mode_lbl = "PyTorch QAT INT8" if qat_eval else "PyTorch FP32"
     print("\n" + "=" * 72)
-    print("BẢNG KẾT QUẢ ĐÁNH GIÁ CHẤT LƯỢNG TÁCH 3 NGƯỜI NÓI (K210SepUNet 8 kHz)")
+    print("BẢNG KẾT QUẢ ĐÁNH GIÁ CHẤT LƯỢNG TÁCH 3 NGƯỜI NÓI (K210 8 kHz)")
     print("=" * 72)
-    print(f"  * Số tham số mô hình   : {n_params:,} params (~{n_params / 1024:.1f} KiB INT8)")
-    print(f"  * SI-SNR trung bình    : {summary['sisnr_avg']:6.2f} ± {summary['sisnr_std']:.2f} dB")
-    print(f"  * SI-SNRi (độ cải thiện): {summary['sisnri_avg']:+6.2f} ± {summary['sisnri_std']:.2f} dB")
-    print(f"  * SDR trung bình       : {summary['sdr_avg']:6.2f} ± {summary['sdr_std']:.2f} dB")
-    print(f"  * SDRi (độ cải thiện)  : {summary['sdri_avg']:+6.2f} ± {summary['sdri_std']:.2f} dB")
-    print(f"  * Real-Time Factor (RTF): {summary['rtf']:.4f}x (nhỏ hơn 1.0 là chạy nhanh hơn thời gian thực)")
-    print(f"  * Đã lưu bảng CSV tại  : {save_csv}")
+    print(f"  * Số tham số mô hình       : {n_params:,} params (~{n_params / 1024:.1f} KiB INT8)")
+    print(f"  * SI-SNR trung bình        : {summary['sisnr_avg']:6.2f} ± {summary['sisnr_std']:.2f} dB")
+    print(f"  * SI-SNRi ({mode_lbl:<15s}): {summary['sisnri_avg']:+6.2f} ± {summary['sisnri_std']:.2f} dB")
+    print(f"  * Trần Oracle 256 ms       : {summary['ora256_sisnri_avg']:+6.2f} ± {summary['ora256_sisnri_std']:.2f} dB")
+    print(f"  * SDR / SDRi (tham khảo)   : {summary['sdr_avg']:6.2f} / {summary['sdri_avg']:+6.2f} dB")
+    print(f"  * Real-Time Factor (Host)  : {summary['rtf']:.4f}x")
+    print(f"  * Đã lưu bảng CSV tại      : {save_csv}")
     print("=" * 72)
     return summary
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Tính thông số SDR, SDRi, SI-SNR, SI-SNRi cho K210SepUNet"
+        description="Tính thông số SDR, SDRi, SI-SNR, SI-SNRi cho mô hình Student K210"
     )
     parser.add_argument(
         "--ckpt",
         type=str,
-        default="Experiments/checkpoint/K210-SepUNet-Distill-A100/best_model.pth",
+        default="output_k210/a100_sequence_deploy/best_sequence.ckpt",
         help="Đường dẫn tới best_model.pth hoặc epoch=*.ckpt",
     )
     parser.add_argument(
         "--conf_dir",
         type=str,
-        default="configs/distill-k210-a100.yml",
+        default="configs/distill-k210-u2net-sequence-a100.yml",
         help="Đường dẫn tới file YAML cấu hình",
     )
     parser.add_argument(
@@ -265,6 +302,11 @@ def main():
         choices=["auto", "cpu", "cuda"],
         help="Chạy trên 'cpu' (Laptop) hoặc 'cuda' (A100)",
     )
+    parser.add_argument(
+        "--qat",
+        action="store_true",
+        help="Bật lưới lượng tử hóa giả lập QAT 8-bit khi đánh giá (mặc định tắt để đo đúng PyTorch FP32)",
+    )
     args = parser.parse_args()
     evaluate_k210_model(
         ckpt_path=args.ckpt,
@@ -274,6 +316,7 @@ def main():
         max_samples=args.max_samples,
         save_csv=args.save_csv,
         device_str=args.device,
+        qat_eval=args.qat,
     )
 
 

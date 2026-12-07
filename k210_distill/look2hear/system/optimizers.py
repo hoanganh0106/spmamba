@@ -7,23 +7,7 @@
 
 from torch.optim.optimizer import Optimizer
 from torch.optim import Adam, RMSprop, SGD, Adadelta, Adagrad, Adamax, AdamW, ASGD
-from torch_optimizer import (
-    AccSGD,
-    AdaBound,
-    AdaMod,
-    DiffGrad,
-    Lamb,
-    NovoGrad,
-    PID,
-    QHAdam,
-    QHM,
-    RAdam,
-    SGDW,
-    Yogi,
-    Ranger,
-    RangerQH,
-    RangerVA,
-)
+# Third-party optimizers are loaded only if requested; AdamW needs only torch.
 
 
 __all__ = [
@@ -107,6 +91,10 @@ def get(identifier):
     elif isinstance(identifier, str):
         to_get = {k.lower(): v for k, v in globals().items()}
         cls = to_get.get(identifier.lower())
+        if cls is None and identifier.lower() in {name.lower() for name in __all__[:16]}:
+            import torch_optimizer
+            cls = next((getattr(torch_optimizer, name) for name in __all__
+                        if name.lower() == identifier.lower() and hasattr(torch_optimizer, name)), None)
         if cls is None:
             raise ValueError(f"Could not interpret optimizer : {str(identifier)}")
         return cls

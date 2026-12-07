@@ -1,0 +1,97 @@
+# Phương án A1 — K210RSANStreamNet (RSAN tuần tự 3 lượt trên đúng [3, 128, 32], 1 .kmodel):
+#   - Yixuan Zhang et al. (ICASSP 2022, arXiv:2110.14838): Trích tuần tự từng người nói i=0..2
+#     với đầu vào [Mix_norm, Residual_Mask_i, Prev_Spk_i | Profile_i] và trừ mặt nạ dư
+#     R_{b,i} = clamp(R_{b,i-1} - M_{b,i-1}, 0, 1) giữ nguyên gradient nội khối.
+#   - Mở BPTT cắt ngắn liên khối (`bptt_blocks: 4` = 1.024s) + Self-Conditioning Shuffle (60% batch).
+#   - Loại bỏ nhánh 8x2 CPU fallback (`QuantizedConv2D == 0`) + kẹp [0, 1] bằng `KPUClamp01`.
+audionet:
+  audionet_name: K210RSANStreamNet
+  audionet_config:
+    input_dim: 129
+    n_srcs: 3
+    n_fft: 256
+    stride: 128
+    sample_rate: 8000
+    channels: [16, 32, 48]
+    mid_channels: [12, 16, 24]
+    bottleneck_ch: 64
+    bottleneck_blocks: 6
+    profile_feedback: true
+    bptt_blocks: 4
+    mix_clip_max: 2.6
+    qat_enabled: false
+    frontend:
+      pcm_gain: 1.0
+      feature_mean: 0.0
+      feature_std: 1.0
+sequence:
+  enabled: true
+  use_scale_normalized_l1: true
+  supervise_full_window32: false
+  window32_loss_weight: 0.0
+  overlap_cons_weight: 0.0
+  worst_half_weight: 0.0
+  mixture_consistency_weight: 0.0
+  centroid_tiebreak_weight: 0.2
+  rsan_overmask_weight: 0.5
+  teacher_min_sisdr_db: 0.0
+  gain_augment_db: 12.0
+  oracle_feedback:
+    prob_start: 1.0
+    prob_end: 1.0
+    decay_epochs: 0
+    random_order: true
+    follow_batch_ratio: 0.6
+    self_mask_shuffle: true
+distill:
+  enabled: true
+  teacher_ckpt: /home/user05/my_project/output/epoch=91-best.ckpt
+  init_ckpt: null
+  student_sample_rate: 8000
+  alpha_hard: 1.0
+  beta_tea_wav: 0.15
+  gamma_tea_mag: 0.2
+  delta_tile_t32: 0.0
+  qat_start_epoch: 5
+dynamic_mix:
+  enabled: false
+loss:
+  train:
+    loss_func: PITLossWrapper
+    sdr_type: pairwise_neg_sisdr
+    config: {pit_from: pw_mtx, threshold_byloss: false}
+  val:
+    loss_func: PITLossWrapper
+    sdr_type: pairwise_neg_sisdr
+    config: {pit_from: pw_mtx, threshold_byloss: false}
+training:
+  system: DistillLightningModule
+  gpus: [0]
+  epochs: 200
+  precision: 32-true
+  accumulate_grad_batches: 1
+  early_stop:
+    monitor: val_rsan_score/dataloader_idx_0
+    mode: min
+    patience: 18
+optimizer: {optim_name: adamw, lr: 0.0008, weight_decay: 0.0001}
+scheduler:
+  sche_name: ReduceLROnPlateau
+  sche_config: {patience: 5, factor: 0.5, min_lr: 0.000001}
+datamodule:
+  data_name: H5DataModule
+  data_config:
+    h5_path: /home/user05/my_project/data/data_30h.h5
+    n_src: 3
+    sample_rate: 16000
+    segment: 4.0
+    normalize_audio: false
+    batch_size: 16
+    num_workers: 12
+    pin_memory: true
+    persistent_workers: true
+    val_ratio: 0.1
+    test_ratio: 0.05
+    seed: 42
+exp: {exp_name: K210-OptA1-RSAN-Stream-A100}
+logger: {enabled: false}

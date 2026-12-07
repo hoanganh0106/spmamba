@@ -1,0 +1,144 @@
+{
+  "KUL_40s_FP32": {
+    "global_sisnri_db": 0.1482,
+    "global_ch_sisnri_db": [
+      -2.5845,
+      2.0358,
+      0.9932
+    ],
+    "global_perm": [
+      2,
+      1,
+      0
+    ],
+    "chunk4s_mean_sisnri_db": 0.0408,
+    "chunk4s_perms_across_40s": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "oracle_256ms_sisnri_db": 3.1283,
+    "perm_loss_gap_db": 2.9801,
+    "n_blocks_256ms": 156,
+    "block_perm_swaps_all": 114,
+    "block_perm_swaps_active2spk": 102
+  },
+  "KUL_40s_INT8_QAT": {
+    "global_sisnri_db": 0.1799,
+    "global_ch_sisnri_db": [
+      -2.5144,
+      2.0713,
+      0.9826
+    ],
+    "global_perm": [
+      2,
+      1,
+      0
+    ],
+    "chunk4s_mean_sisnri_db": 0.0702,
+    "chunk4s_perms_across_40s": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "oracle_256ms_sisnri_db": 2.9797,
+    "perm_loss_gap_db": 2.7999,
+    "n_blocks_256ms": 156,
+    "block_perm_swaps_all": 112,
+    "block_perm_swaps_active2spk": 100
+  }
+}

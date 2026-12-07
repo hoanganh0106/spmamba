@@ -1,0 +1,202 @@
+{
+  "INT8_QAT": {
+    "intra_window_head_eq_tail_rate": 0.2051,
+    "oracle_256ms_waveform_db": 2.9797,
+    "oracle_256ms_mask_wola_db": 3.2549,
+    "raw_no_lock": {
+      "global_sisnri_db": 0.1799,
+      "ch_sisnri_db": [
+        -2.514,
+        2.071,
+        0.983
+      ],
+      "global_perm": [
+        2,
+        1,
+        0
+      ],
+      "swaps_all": 112,
+      "swaps_active2spk": 100
+    },
+    "legacy_vad_lock": {
+      "global_sisnri_db": -0.5646,
+      "ch_sisnri_db": [
+        -2.313,
+        0.462,
+        0.157
+      ],
+      "global_perm": [
+        2,
+        1,
+        0
+      ],
+      "swaps_all": 115,
+      "swaps_active2spk": 103
+    },
+    "viterbi_c99_default_ov075_dom20_la0": {
+      "global_sisnri_db": -0.5313,
+      "ch_sisnri_db": [
+        -2.367,
+        0.372,
+        0.401
+      ],
+      "global_perm": [
+        1,
+        0,
+        2
+      ],
+      "swaps_all": 113,
+      "swaps_active2spk": 103
+    },
+    "viterbi_default_ov075_dom20_la2": {
+      "global_sisnri_db": -0.1898,
+      "ch_sisnri_db": [
+        -1.456,
+        0.251,
+        0.635
+      ],
+      "global_perm": [
+        1,
+        0,
+        2
+      ],
+      "swaps_all": 112,
+      "swaps_active2spk": 102
+    },
+    "viterbi_causal_grid_global_db": {
+      "ov0.0_dom1.2": -1.9295,
+      "ov0.0_dom1.5": -1.16,
+      "ov0.0_dom2.0": -1.0569,
+      "ov0.2_dom1.2": -0.2404,
+      "ov0.2_dom1.5": -2.3543,
+      "ov0.2_dom2.0": -2.3315,
+      "ov0.4_dom1.2": -0.6182,
+      "ov0.4_dom1.5": -2.2311,
+      "ov0.4_dom2.0": -1.2658,
+      "ov0.6_dom1.2": -0.3521,
+      "ov0.6_dom1.5": -0.973,
+      "ov0.6_dom2.0": -1.2397,
+      "ov0.75_dom1.2": -0.3157,
+      "ov0.75_dom1.5": -1.7279,
+      "ov0.75_dom2.0": -0.9044,
+      "ov1.0_dom1.2": -2.0633,
+      "ov1.0_dom1.5": -2.0633,
+      "ov1.0_dom2.0": -2.0633
+    },
+    "viterbi_best_causal (ov0.2_dom1.2)": {
+      "global_sisnri_db": -0.2404,
+      "ch_sisnri_db": [
+        -2.382,
+        0.536,
+        1.125
+      ],
+      "global_perm": [
+        0,
+        1,
+        2
+      ],
+      "swaps_all": 118,
+      "swaps_active2spk": 108
+    }
+  },
+  "FP32": {
+    "intra_window_head_eq_tail_rate": 0.1987,
+    "oracle_256ms_waveform_db": 3.1283,
+    "oracle_256ms_mask_wola_db": 3.2201,
+    "raw_no_lock": {
+      "global_sisnri_db": 0.1482,
+      "ch_sisnri_db": [
+        -2.584,
+        2.036,
+        0.993
+      ],
+      "global_perm": [
+        2,
+        1,
+        0
+      ],
+      "swaps_all": 114,
+      "swaps_active2spk": 102
+    },
+    "legacy_vad_lock": {
+      "global_sisnri_db": -1.1477,
+      "ch_sisnri_db": [
+        -3.333,
+        0.472,
+        -0.582
+      ],
+      "global_perm": [
+        2,
+        1,
+        0
+      ],
+      "swaps_all": 113,
+      "swaps_active2spk": 103
+    },
+    "viterbi_c99_default_ov075_dom20_la0": {
+      "global_sisnri_db": -0.9274,
+      "ch_sisnri_db": [
+        -2.067,
+        -0.684,
+        -0.032
+      ],
+      "global_perm": [
+        1,
+        0,
+        2
+      ],
+      "swaps_all": 110,
+      "swaps_active2spk": 100
+    },
+    "viterbi_default_ov075_dom20_la2": {
+      "global_sisnri_db": -0.7255,
+      "ch_sisnri_db": [
+        -1.198,
+        -0.814,
+        -0.165
+      ],
+      "global_perm": [
+        1,
+        0,
+        2
+      ],
+      "swaps_all": 118,
+      "swaps_active2spk": 110
+    },
+    "viterbi_causal_grid_global_db": {
+      "ov0.0_dom1.2": -1.9334,
+      "ov0.0_dom1.5": -2.1067,
+      "ov0.0_dom2.0": -0.7248,
+      "ov0.2_dom1.2": -0.8186,
+      "ov0.2_dom1.5": -0.2777,
+      "ov0.2_dom2.0": -1.412,
+      "ov0.4_dom1.2": -1.1447,
+      "ov0.4_dom1.5": -0.3446,
+      "ov0.4_dom2.0": -0.872,
+      "ov0.6_dom1.2": -1.2589,
+      "ov0.6_dom1.5": -1.4662,
+      "ov0.6_dom2.0": -1.7103,
+      "ov0.75_dom1.2": -1.7924,
+      "ov0.75_dom1.5": -1.6185,
+      "ov0.75_dom2.0": -0.9936,
+      "ov1.0_dom1.2": -0.0979,
+      "ov1.0_dom1.5": -0.0979,
+      "ov1.0_dom2.0": -0.0979
+    },
+    "viterbi_best_causal (ov1.0_dom1.2)": {
+      "global_sisnri_db": -0.0979,
+      "ch_sisnri_db": [
+        -1.445,
+        1.216,
+        -0.065
+      ],
+      "global_perm": [
+        2,
+        0,
+        1
+      ],
+      "swaps_all": 114,
+      "swaps_active2spk": 103
+    }
+  }
+}

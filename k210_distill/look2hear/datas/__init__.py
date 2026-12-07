@@ -8,7 +8,7 @@ from .echo2mix_datamodule import Echo2MixDataModule
 from .libri2mixdatamodule import Libri2MixDataModule
 from .whamdatamodule import WhamDataModule
 from .threespeaker_datamodule import ThreeSpeakerDataModule
-from .h5_datamodule import H5DataModule
+from .h5_datamodule import ConversationalH5Dataset, H5DataModule
 
 __all__ = [
     "Echo2MixDataModule",
@@ -16,4 +16,5 @@ __all__ = [
     "WhamDataModule",
     "ThreeSpeakerDataModule",
     "H5DataModule",
+    "ConversationalH5Dataset",
 ]

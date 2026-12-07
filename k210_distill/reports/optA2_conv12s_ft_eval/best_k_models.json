@@ -1,0 +1,7 @@
+{
+  "/home/user05/my_project/runs/k210-optA2-conv12s-ft-20261207-01/checkpoints/epoch=47-best.ckpt": 1.5001120567321777,
+  "/home/user05/my_project/runs/k210-optA2-conv12s-ft-20261207-01/checkpoints/epoch=48-best.ckpt": 1.561858057975769,
+  "/home/user05/my_project/runs/k210-optA2-conv12s-ft-20261207-01/checkpoints/epoch=50-best.ckpt": 1.5595762729644775,
+  "/home/user05/my_project/runs/k210-optA2-conv12s-ft-20261207-01/checkpoints/epoch=58-best.ckpt": 1.5299155712127686,
+  "/home/user05/my_project/runs/k210-optA2-conv12s-ft-20261207-01/checkpoints/epoch=59-best.ckpt": 1.5067719221115112
+}

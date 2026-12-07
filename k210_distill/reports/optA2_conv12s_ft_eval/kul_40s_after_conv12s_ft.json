@@ -1,0 +1,286 @@
+{
+  "epoch=47-best.ckpt": {
+    "FP32": {
+      "global_sisnri_db": 0.681,
+      "global_ch_sisnri_db": [
+        -1.046,
+        2.4353,
+        0.6536
+      ],
+      "global_perm": [
+        2,
+        1,
+        0
+      ],
+      "oracle_256ms_sisnri_db": 3.338,
+      "perm_loss_gap_db": 2.657,
+      "chunk4s_mean_sisnri_db": 0.912,
+      "chunk4s_perms_across_40s": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "swaps_all": 100,
+      "swaps_active2spk": 97
+    },
+    "INT8_QAT": {
+      "global_sisnri_db": 0.098,
+      "global_ch_sisnri_db": [
+        -2.312,
+        2.3736,
+        0.2324
+      ],
+      "global_perm": [
+        2,
+        1,
+        0
+      ],
+      "oracle_256ms_sisnri_db": 3.2664,
+      "perm_loss_gap_db": 3.1684,
+      "chunk4s_mean_sisnri_db": 0.1624,
+      "chunk4s_perms_across_40s": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "swaps_all": 95,
+      "swaps_active2spk": 91
+    }
+  },
+  "epoch=59-best.ckpt": {
+    "FP32": {
+      "global_sisnri_db": 0.5753,
+      "global_ch_sisnri_db": [
+        -1.1451,
+        2.2839,
+        0.5871
+      ],
+      "global_perm": [
+        2,
+        1,
+        0
+      ],
+      "oracle_256ms_sisnri_db": 3.1679,
+      "perm_loss_gap_db": 2.5926,
+      "chunk4s_mean_sisnri_db": 0.8167,
+      "chunk4s_perms_across_40s": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "swaps_all": 103,
+      "swaps_active2spk": 97
+    },
+    "INT8_QAT": {
+      "global_sisnri_db": -0.1597,
+      "global_ch_sisnri_db": [
+        -2.3003,
+        2.2528,
+        -0.4316
+      ],
+      "global_perm": [
+        2,
+        1,
+        0
+      ],
+      "oracle_256ms_sisnri_db": 3.4075,
+      "perm_loss_gap_db": 3.5672,
+      "chunk4s_mean_sisnri_db": -0.4229,
+      "chunk4s_perms_across_40s": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "swaps_all": 97,
+      "swaps_active2spk": 93
+    }
+  }
+}

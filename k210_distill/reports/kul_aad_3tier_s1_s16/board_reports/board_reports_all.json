@@ -1,0 +1,277 @@
+{
+  "opt_a2": {
+    "mode": "opt_a2",
+    "elf": {
+      "mode": "opt_a2",
+      "proj_name": "kul_eval_opt_a2_ep59",
+      "bin_path": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\fw_build\\kul_eval_opt_a2_ep59\\kul_eval_opt_a2_ep59.bin",
+      "bin_bytes": 2671800,
+      "elf_path": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\fw_build\\kul_eval_opt_a2_ep59\\kul_eval_opt_a2_ep59",
+      "text_bytes": 2513957,
+      "data_bytes": 157760,
+      "bss_bytes": 194448,
+      "total_static_bytes": 2866165,
+      "total_static_mib": 2.7334,
+      "sram_headroom_mib": 3.2666
+    },
+    "boot_ready": "READY_PURE_K210|C_OPTA2_HYBGRU_AAD|115200|0",
+    "boot_pong": "PONG_K210|C_OPTA2_HYBGRU_AAD|500000|0",
+    "first4_parity": {
+      "n_blocks": 4,
+      "first_block_cos_vs_pt": 0.5397841334342957,
+      "first_block_mae_vs_pt": 0.009859069250524044,
+      "mean_cos_vs_pt": 0.45395366847515106,
+      "mean_mae_vs_pt": 0.010757430456578732,
+      "mean_kpu_ms": 456.04999999999995,
+      "mean_chip_ms": 530.1750000000001,
+      "pt_block_last_max": 0.02448822185397148,
+      "parity_status": "PASS_MAE_SMALL_MASK_SCALE"
+    },
+    "clean_aad_40s_onchip": {
+      "aad_ms_mean": 7.179808917197453,
+      "prob_acc_pct": 30.263157894736842,
+      "rho_3spk_acc_pct": 30.263157894736842,
+      "rho_2spk_acc_pct": 56.57894736842105
+    },
+    "kul_40s_dual_phase": {
+      "source_tag": "[Board K210 COM4]",
+      "uart_short_reads": 10,
+      "aad_parity_unbroken_blocks": 2,
+      "n_blocks": 157,
+      "duration_sec": 40.18,
+      "wall_sec_with_uart": 152.09,
+      "kpu_ms_mean": 456.14140127388526,
+      "kpu_ms_median": 456.14,
+      "kpu_ms_p95": 456.246,
+      "aad_ms_mean": 12.803375796178344,
+      "chip_ms_mean": 544.1371337579618,
+      "chip_ms_median": 544.64,
+      "chip_ms_p95": 544.78,
+      "kpu_rtf": 1.7818023487261143,
+      "chip_rtf": 2.1255356787420383,
+      "board_mae_vs_pt": 0.008168988199080943,
+      "board_cos_vs_pt": 0.6458137803742675,
+      "board_global_sisnri_db": 0.5307007761133913,
+      "board_ch_sisnri_db": [
+        0.43260312916505406,
+        1.7097744027427884,
+        -0.5502752035676686
+      ],
+      "board_global_perm": [
+        0,
+        1,
+        2
+      ],
+      "pytorch_quant_in_sisnri_db": -0.20527756658021556,
+      "pytorch_quant_in_perm": [
+        2,
+        1,
+        0
+      ],
+      "aad_realtime_blind_prob_acc_pct": 40.131578947368425,
+      "aad_realtime_blind_rho_3spk_acc_pct": 41.44736842105263,
+      "aad_global_perm_prob_acc_pct": 40.131578947368425,
+      "aad_global_perm_rho_3spk_acc_pct": 41.44736842105263,
+      "aad_global_perm_rho_2spk_acc_pct": 63.81578947368421,
+      "aad_parity_mae_prob_vs_c99": 3.3333333332996595e-06,
+      "aad_parity_mae_rho_vs_c99": 0.0,
+      "aad_parity_cos_prob_vs_c99": 1.0,
+      "aad_parity_post_warmup": false,
+      "aad_parity_status": "PRE_WARMUP_ONLY"
+    },
+    "kul_180s_part3": {
+      "source_tag": "[Board K210 COM4]",
+      "uart_short_reads": 57,
+      "aad_parity_unbroken_blocks": 3,
+      "n_blocks": 703,
+      "duration_sec": 179.95,
+      "wall_sec_with_uart": 688.07,
+      "kpu_ms_mean": 456.154025604552,
+      "kpu_ms_median": 456.15,
+      "kpu_ms_p95": 456.24,
+      "aad_ms_mean": 13.191166429587481,
+      "chip_ms_mean": 544.547652916074,
+      "chip_ms_median": 544.66,
+      "chip_ms_p95": 544.79,
+      "kpu_rtf": 1.7818516625177812,
+      "chip_rtf": 2.127139269203414,
+      "board_mae_vs_pt": 0.007878977988108462,
+      "board_cos_vs_pt": 0.6685452295622959,
+      "board_global_sisnri_db": 0.03837839866155771,
+      "board_ch_sisnri_db": [
+        -0.7939719892738766,
+        0.5934668292104992,
+        0.3156403560480505
+      ],
+      "board_global_perm": [
+        2,
+        1,
+        0
+      ],
+      "pytorch_quant_in_sisnri_db": -0.02012384003368517,
+      "pytorch_quant_in_perm": [
+        2,
+        1,
+        0
+      ],
+      "aad_realtime_blind_prob_acc_pct": 34.38395415472779,
+      "aad_realtime_blind_rho_3spk_acc_pct": 33.810888252149,
+      "aad_global_perm_prob_acc_pct": 33.5243553008596,
+      "aad_global_perm_rho_3spk_acc_pct": 33.810888252149,
+      "aad_global_perm_rho_2spk_acc_pct": 62.607449856733524,
+      "aad_parity_mae_prob_vs_c99": 3.3333333332996595e-06,
+      "aad_parity_mae_rho_vs_c99": 0.0,
+      "aad_parity_cos_prob_vs_c99": 0.9999999999999999,
+      "aad_parity_post_warmup": false,
+      "aad_parity_status": "PRE_WARMUP_ONLY"
+    },
+    "aad_active_parity_probe": {
+      "source_tag": "[Board K210 COM4]",
+      "clip": "kul_part3_s1_first_26_blocks",
+      "attempts": 7,
+      "unbroken_blocks": 26,
+      "post_warmup_start_block": 5,
+      "post_warmup_active_blocks": 21,
+      "aad_parity_post_warmup": true,
+      "aad_parity_status": "ACTIVE_POST_WARMUP",
+      "mae_prob": 0.006902502657467226,
+      "mae_rho": 0.00141320020719422,
+      "cos_prob": 0.9996762006122892,
+      "post_warmup_mae_prob": 0.008545162020356253,
+      "post_warmup_mae_rho": 0.001749676447002368,
+      "post_warmup_cos_prob": 0.9996194401547384,
+      "post_warmup_max_abs_hw_rho": 0.29974,
+      "post_warmup_prob_range": [
+        0.10584,
+        0.61686
+      ]
+    }
+  },
+  "ar_rgb": {
+    "mode": "ar_rgb",
+    "elf": {
+      "mode": "ar_rgb",
+      "proj_name": "kul_eval_ar_rgb_ep41",
+      "bin_path": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\fw_build\\kul_eval_ar_rgb_ep41\\kul_eval_ar_rgb_ep41.bin",
+      "bin_bytes": 1356856,
+      "elf_path": "D:\\Project\\spmamba\\k210_distill\\output_k210\\kul_aad_3tier_s1_s16\\fw_build\\kul_eval_ar_rgb_ep41\\kul_eval_ar_rgb_ep41",
+      "text_bytes": 1199013,
+      "data_bytes": 157776,
+      "bss_bytes": 93744,
+      "total_static_bytes": 1450533,
+      "total_static_mib": 1.3833,
+      "sram_headroom_mib": 4.6167
+    },
+    "boot_ready": "READY_PURE_K210|C_AR_RGB_AAD|115200|0",
+    "boot_pong": "PONG_K210|C_AR_RGB_AAD|500000|0",
+    "first4_parity": {
+      "n_blocks": 4,
+      "first_block_cos_vs_pt": 0.9954403042793274,
+      "first_block_mae_vs_pt": 0.032427627593278885,
+      "mean_cos_vs_pt": 0.9963115602731705,
+      "mean_mae_vs_pt": 0.03211652999743819,
+      "mean_kpu_ms": 338.48,
+      "mean_chip_ms": 340.5275,
+      "pt_block_last_max": 1.6099791526794434,
+      "parity_status": "PASS_COS_GT_0.97"
+    },
+    "clean_aad_40s_onchip": {
+      "aad_ms_mean": 7.152038216560509,
+      "prob_acc_pct": 30.263157894736842,
+      "rho_3spk_acc_pct": 30.263157894736842,
+      "rho_2spk_acc_pct": 56.57894736842105
+    },
+    "kul_40s_dual_phase": {
+      "source_tag": "[Board K210 COM4]",
+      "uart_short_reads": 18,
+      "aad_parity_unbroken_blocks": 21,
+      "n_blocks": 157,
+      "duration_sec": 40.18,
+      "wall_sec_with_uart": 126.56,
+      "kpu_ms_mean": 338.53006369426754,
+      "kpu_ms_median": 338.53,
+      "kpu_ms_p95": 338.57,
+      "aad_ms_mean": 12.71783439490446,
+      "chip_ms_mean": 354.27630573248405,
+      "chip_ms_median": 354.77,
+      "chip_ms_p95": 354.85,
+      "kpu_rtf": 1.3223830613057326,
+      "chip_rtf": 1.3838918192675158,
+      "board_mae_vs_pt": 0.03078368345020915,
+      "board_cos_vs_pt": 0.9964553126328283,
+      "board_global_sisnri_db": -0.05703733621160841,
+      "board_ch_sisnri_db": [
+        -1.3163797981960967,
+        2.026149421513453,
+        -0.8808816319521813
+      ],
+      "board_global_perm": [
+        0,
+        1,
+        2
+      ],
+      "pytorch_quant_in_sisnri_db": -0.24268950790081,
+      "pytorch_quant_in_perm": [
+        0,
+        1,
+        2
+      ],
+      "aad_realtime_blind_prob_acc_pct": 30.263157894736842,
+      "aad_realtime_blind_rho_3spk_acc_pct": 28.289473684210524,
+      "aad_global_perm_prob_acc_pct": 30.263157894736842,
+      "aad_global_perm_rho_3spk_acc_pct": 28.289473684210524,
+      "aad_global_perm_rho_2spk_acc_pct": 35.526315789473685,
+      "aad_parity_mae_prob_vs_c99": 2.269726232140944e-05,
+      "aad_parity_mae_rho_vs_c99": 3.843659368644369e-05,
+      "aad_parity_cos_prob_vs_c99": 0.9999999971245703,
+      "aad_parity_post_warmup": true,
+      "aad_parity_status": "ACTIVE_POST_WARMUP"
+    },
+    "kul_180s_part3": {
+      "source_tag": "[Board K210 COM4]",
+      "uart_short_reads": 62,
+      "aad_parity_unbroken_blocks": 2,
+      "n_blocks": 703,
+      "duration_sec": 179.95,
+      "wall_sec_with_uart": 555.14,
+      "kpu_ms_mean": 338.5462019914651,
+      "kpu_ms_median": 338.54,
+      "kpu_ms_p95": 338.599,
+      "aad_ms_mean": 13.105504978662873,
+      "chip_ms_mean": 354.6843669985775,
+      "chip_ms_median": 354.79,
+      "chip_ms_p95": 354.88,
+      "kpu_rtf": 1.3224461015291606,
+      "chip_rtf": 1.3854858085881934,
+      "board_mae_vs_pt": 0.030475656445284903,
+      "board_cos_vs_pt": 0.9963833096432797,
+      "board_global_sisnri_db": -0.20818331163211287,
+      "board_ch_sisnri_db": [
+        -1.5677956683295444,
+        1.3017142624184515,
+        -0.3584685289852456
+      ],
+      "board_global_perm": [
+        0,
+        1,
+        2
+      ],
+      "pytorch_quant_in_sisnri_db": -0.3641506088397555,
+      "pytorch_quant_in_perm": [
+        2,
+        1,
+        0
+      ],
+      "aad_realtime_blind_prob_acc_pct": 34.097421203438394,
+      "aad_realtime_blind_rho_3spk_acc_pct": 34.240687679083095,
+      "aad_global_perm_prob_acc_pct": 34.097421203438394,
+      "aad_global_perm_rho_3spk_acc_pct": 34.240687679083095,
+      "aad_global_perm_rho_2spk_acc_pct": 54.44126074498568,
+      "aad_parity_mae_prob_vs_c99": 3.3333333332996595e-06,
+      "aad_parity_mae_rho_vs_c99": 0.0,
+      "aad_parity_cos_prob_vs_c99": 1.0,
+      "aad_parity_post_warmup": false,
+      "aad_parity_status": "PRE_WARMUP_ONLY"
+    }
+  }
+}
