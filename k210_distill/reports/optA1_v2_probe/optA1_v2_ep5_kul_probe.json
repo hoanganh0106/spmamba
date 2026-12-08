@@ -1,0 +1,125 @@
+{
+  "job_id": 18131,
+  "job_name": "k210-optA1-rsan-v2",
+  "model": "K210RSANStreamNet",
+  "params": 206561,
+  "remote_run_dir": "/home/user05/my_project/runs/k210-optA1-rsan-v2-20261206-03",
+  "stopped_at_local": "2026-12-08T12:11:00+07:00",
+  "stopped_during_epoch": 6,
+  "preserved_checkpoints": [
+    "epoch=0-best.ckpt",
+    "epoch=2-best.ckpt",
+    "epoch=3-best.ckpt",
+    "epoch=4-best.ckpt",
+    "epoch=5-best.ckpt",
+    "last.ckpt",
+    "conf.yml"
+  ],
+  "a100_val_epochs": [
+    {
+      "epoch": 0,
+      "follow_ratio": 0.0,
+      "val_raw_sisnri_db": -2.73,
+      "val_rsan_score": 9.7362,
+      "val_rsan_follow_loss": 9.66,
+      "val_rsan_swap_rate": 0.166,
+      "val_tie_order_rate": 0.352,
+      "batch0_fp32_loss": 9.188638
+    },
+    {
+      "epoch": 1,
+      "follow_ratio": 0.0,
+      "val_raw_sisnri_db": -11.7,
+      "val_rsan_score": 21.2,
+      "val_rsan_follow_loss": 21.4,
+      "val_rsan_swap_rate": 0.474,
+      "val_tie_order_rate": 0.0215,
+      "batch0_fp32_loss": 20.617586
+    },
+    {
+      "epoch": 2,
+      "follow_ratio": 0.0,
+      "val_raw_sisnri_db": -6.39,
+      "val_rsan_score": 13.5463,
+      "val_rsan_follow_loss": 13.7,
+      "val_rsan_swap_rate": 0.0987,
+      "val_tie_order_rate": 0.0619,
+      "batch0_fp32_loss": 13.317225
+    },
+    {
+      "epoch": 3,
+      "follow_ratio": 0.0,
+      "val_raw_sisnri_db": -5.26,
+      "val_rsan_score": 12.7437,
+      "val_rsan_follow_loss": 13.1,
+      "val_rsan_swap_rate": 0.362,
+      "val_tie_order_rate": 0.0828,
+      "batch0_fp32_loss": 12.175992
+    },
+    {
+      "epoch": 4,
+      "follow_ratio": 0.0,
+      "val_raw_sisnri_db": -5.79,
+      "val_rsan_score": 13.8387,
+      "val_rsan_follow_loss": 14.3,
+      "val_rsan_swap_rate": 0.375,
+      "val_tie_order_rate": 0.154,
+      "batch0_fp32_loss": 13.583907
+    },
+    {
+      "epoch": 5,
+      "follow_ratio": 0.12,
+      "val_raw_sisnri_db": -5.24,
+      "val_rsan_score": 12.8136,
+      "val_rsan_follow_loss": 13.1,
+      "val_rsan_swap_rate": 0.247,
+      "val_tie_order_rate": 0.139,
+      "batch0_fp32_loss": 12.060028
+    }
+  ],
+  "kul_part1_4x4s_probe_last_ckpt": {
+    "source_tag": "[PyTorch CPU]",
+    "eval_fp32": {
+      "global_sisnri_db": -4.51,
+      "oracle_256ms_sisnri_db": -3.74,
+      "mask_mean_per_pass": [
+        0.367,
+        0.163,
+        0.143
+      ],
+      "mask_pairwise_cos": {
+        "0_1": 0.396,
+        "0_2": 0.411,
+        "1_2": 0.52
+      }
+    },
+    "eval_qat_int8": {
+      "global_sisnri_db": -4.62,
+      "oracle_256ms_sisnri_db": -3.76,
+      "mask_mean_per_pass": [
+        0.364,
+        0.153,
+        0.139
+      ],
+      "mask_pairwise_cos": {
+        "0_1": 0.392,
+        "0_2": 0.402,
+        "1_2": 0.55
+      }
+    },
+    "train_bn_fp32": {
+      "global_sisnri_db": -3.14,
+      "oracle_256ms_sisnri_db": -2.81,
+      "mask_mean_per_pass": [
+        0.287,
+        0.265,
+        0.268
+      ],
+      "mask_pairwise_cos": {
+        "0_1": 0.469,
+        "0_2": 0.487,
+        "1_2": 0.506
+      }
+    }
+  }
+}

@@ -109,10 +109,10 @@ Chi tiết đầy đủ xem tại `k210_distill/HANDOFF_2026_12_07.md` và `k210
 2. **Đo phần cứng thực tế Board K210 (`COM4`, `[Board K210]`):**
    - `AR-RGB ep41` (`ELF 1,3833 MiB`): `kpu_ms = 338,5 ms`, `chip_ms = 354,3 ms` mỗi khối `256 ms` (`RTF = 1,38`), `cos_vs_pt = 0,9965`, parity AAD `cos_prob = 1,000000`.
    - `A2-FT12s ep59` (`ELF 2,7334 MiB`, `QuantizedConv2D = 0`): `kpu_ms = 456,1 ms`, `chip_ms = 544,1 ms` (`RTF = 2,13`), parity AAD sau warm-up `cos_prob = 0,999619`.
-3. **Các hướng đã xác nhận giới hạn (đừng lặp lại vô ích):**
+3. **Các hướng đã xác nhận giới hạn trên K210 (đừng lặp lại vô ích):**
    - **Nén cổ chai `16 × 4` cho Attention/GRU (`Option A2`)**: mỗi ô ở `16 × 4` rộng `250 Hz × 128 ms` làm nhòe họa âm $F_0$ (`100–250 Hz`); phép thử tráo `Guide_0 ↔ Guide_2` chỉ làm đổi đầu ra Decoder `MAE = 0,0013`.
    - **Gắn hậu xử lý `VAD-Lock` / `Viterbi-Lock` lên đầu ra cửa sổ không giám sát phần đầu `[:16]` của `A2`**: làm sụt `SI-SNRi` trên KUL xuống `-0,19 .. -0,56 dB`.
-4. **Hướng đang chạy kiểm chứng:** `Option A1 v2` (`K210RSANStreamNet`, Job `18131` trên `dgx01`) giữ mặt nạ phản hồi ở độ phân giải đầy đủ `128 × 32` (`31,25 Hz/bin`) qua 3 lượt tách tuần tự.
+   - **Ép 1 mạng `out_channels = 1` chạy 3 lượt tuần tự trừ phần dư (`Option A1 v2` — `K210RSANStreamNet`, Job `18131`)**: xung đột thống kê `BatchNorm2d` giữa 3 lượt có phân bố `Residual_Mask` khác nhau và không phá được đối xứng 3 người nói ở khối đầu khiến `val_raw_sisnri_db` kẹt ở `-5,24 dB` sau 6 epoch (`16h28p`), trần `Oracle-256ms` trên KUL âm `-3,74 dB` (`reports/optA1_v2_probe/optA1_v2_ep5_kul_probe.json`), đồng thời tốn `3×` thời gian KPU (`RTF ≈ 4,0` `[Ước lượng]`).
 
 ---
 

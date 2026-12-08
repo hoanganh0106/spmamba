@@ -22,6 +22,22 @@ File này là **sổ bàn giao liên tục trên GitHub** giữa các thành vi�
 
 ## Lịch sử cập nhật (Mới nhất ở trên)
 
+### [2026-12-08 12:12] — Hoàng Anh (`main`)
+- **Mục tiêu & Thay đổi chính:**
+  1. Kiểm tra kết quả chạy qua đêm của nhánh **Option A1 v2 (`K210RSANStreamNet`, `Job 18131`, `16h28p` trên `dgx01`)**, chẩn đoán nguyên nhân không hội tụ trên giọng thật KUL, và dừng `Job 18131` (`scancel 18131`, giữ nguyên toàn bộ `epoch=0,2,3,4,5-best.ckpt` & `last.ckpt`, không chạm job `18258`/`18264` của đồng nghiệp) để giải phóng GPU `dgx01`.
+  2. Khép lại trọn bộ thực nghiệm cả 3 nhánh Phương án A (`A1`, `A2`, `A3`) trên phần cứng K210 (`2 MiB` KPU SRAM).
+- **File tác động:**
+  - `k210_distill/WORKLOG.md`, `k210_distill/HANDOFF_2026_12_07.md`, `AGENTS.md`, `k210_distill/AGENTS.md`, `README.md`, `k210_distill/README.md`
+  - `k210_distill/reports/optA1_v2_probe/optA1_v2_ep5_kul_probe.json`
+- **Kiểm chứng & Số đo:**
+  - Validation trên `data_30h.h5` qua 6 epoch (`[A100 CUDA]`, nguồn `k210-optA1-rsan-v2-18131.out`): Epoch 0 `val_raw_sisnri_db = -2.73 dB` (`val_rsan_score = 9.7362`, best duy nhất); Epoch 1 `-11.70 dB`; Epoch 2 `-6.39 dB`; Epoch 3 `-5.26 dB`; Epoch 4 `-5.79 dB` (kết thúc 5 epoch PIT warmup); Epoch 5 `-5.24 dB` (`val_rsan_score = 12.8136`, `EarlyStopping wait_count = 5/18`).
+  - Phép thử trên 4 đoạn `4 s` giọng 3 người KUL với `last.ckpt` (`[PyTorch CPU]`, `reports/optA1_v2_probe/optA1_v2_ep5_kul_probe.json`): `eval()` FP32 `SI-SNRi = -4.51 dB`, trần `Oracle-256ms = -3.74 dB`, biên độ mặt nạ 3 lượt lệch mạnh `[0.367, 0.163, 0.143]` và chồng chéo cao (`cosine = 0.396..0.520`); `eval()` QAT INT8 `-4.62 dB` (`Oracle-256ms = -3.76 dB`); `train()` BN FP32 `-3.14 dB` (`Oracle-256ms = -2.81 dB`).
+  - Nguyên nhân: Ép 1 mạng `out_channels = 1` dùng chung `BatchNorm2d` chạy 3 lượt tuần tự khiến thống kê `running_mean/var` bị lượt cuối (`Residual = 1 - M_0 - M_1`) ghi đè, đồng thời ở khối đầu khi `Profile = 0` mạng 1 đầu ra không phân tách được người nói nào cần trích trước trong 3 giọng chồng nhau (kèm chi phí phần cứng K210 3 lượt KPU `RTF ≈ 4.0` `[Ước lượng từ số đo Board K210]`).
+  - Test: `python tests/test_sep_core.py` → `3/3 PASS`.
+- **Trạng thái Server / Board & Bước tiếp theo:**
+  - Không còn job K210 nào của nhánh Option A đang chạy trên `dgx01` (trên cụm hiện có `Job 18258` trên `dgx02` và `18264` `PENDING` của đồng nghiệp — giữ nguyên tuyệt đối).
+  - Kết luận kỹ thuật trên K210 đã khép kín (`AR-RGB ep41` và `A2-FT12s ep59` là 2 mốc tách cục bộ tốt nhất `+3.61 .. +4.08 dB` `Oracle-256ms`); bước tiếp theo của dự án tập trung hoàn thiện nối chuỗi STFT/iSTFT/I2S nhúng hoặc tiến hóa sang vi điều khiển thế hệ mạnh hơn (ví dụ K230 RVV 1.0 / STM32N6 / HiFi 5 DSP) để chạy mô hình giữ trạng thái kênh dài hạn ở độ phân giải hẹp `31.25 Hz/bin` với `RTF < 1.0`.
+
 ### [2026-12-07 23:35] — Hoàng Anh (`main`)
 - **Mục tiêu & Thay đổi chính:**
   1. Xây dựng và nghiệm thu trọn bộ benchmark thống kê đa đối tượng **KU Leuven (`S1..S16`, `N = 16`, `320` trial, LOTO zero-leakage)** chạy trực tiếp trên lõi nhúng **C99 `sep_aad_step`** qua 3 tầng đối chứng (`Tier 1 Clean`, `Tier 2a Teacher SPMamba` + `Tier 2b K210 Oracle-256ms`, `Tier 3 Blind K210` trên cả PyTorch lẫn phần cứng `COM4`).
